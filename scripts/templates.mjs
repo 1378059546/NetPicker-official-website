@@ -188,7 +188,7 @@ function header(ctx, lang, active) {
   return `<header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="${ctx.relUrl(lang.code, 'home')}" aria-label="NetPicker">
-      <img class="brand-mark" src="${ctx.assetUrl('img/logo.svg')}" width="34" height="34" alt="">
+      <img class="brand-mark" src="${ctx.assetUrl('img/logo.png')}" width="34" height="34" alt="">
       <span class="brand-name">NetPicker</span>
       <span class="brand-version">${esc(ctx.VERSION)}</span>
     </a>
@@ -250,7 +250,7 @@ function footer(ctx, lang) {
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand" href="${ctx.relUrl(lang.code, 'home')}" aria-label="NetPicker">
-        <img class="brand-mark" src="${ctx.assetUrl('img/logo.svg')}" width="34" height="34" alt="" loading="lazy">
+        <img class="brand-mark" src="${ctx.assetUrl('img/logo.png')}" width="34" height="34" alt="" loading="lazy">
         <span class="brand-name">NetPicker</span>
       </a>
       <p class="footer-blurb">${esc(t.footer.blurb)}</p>
@@ -307,7 +307,6 @@ function layout(ctx, lang, pageKey, { title, seo, jsonLd = [] }, mainHtml) {
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${xDefault}">
   <link rel="icon" href="${ctx.assetUrl('img/favicon.ico')}" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="${ctx.assetUrl('img/logo.svg')}">
   <link rel="icon" type="image/png" sizes="32x32" href="${ctx.assetUrl('img/favicon-32.png')}">
   <link rel="apple-touch-icon" href="${ctx.assetUrl('img/apple-touch-icon.png')}">
   <link rel="manifest" href="${ctx.BASE_PATH}/site.webmanifest">
@@ -898,7 +897,6 @@ export function pageRoot(ctx) {
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${ctx.absUrl('en', 'home')}">
   <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
   <link rel="stylesheet" href="./assets/css/style.css">
   <script>
@@ -918,7 +916,7 @@ export function pageRoot(ctx) {
 </head>
 <body class="page-404">
   <main class="error-page">
-    <img src="./assets/img/logo.svg" width="56" height="56" alt="">
+    <img src="./assets/img/logo.png" width="56" height="56" alt="">
     <h1>NetPicker</h1>
     <p>Choose your language to continue.</p>
     <ul class="lang-fallback">
@@ -944,12 +942,11 @@ export function page404(ctx) {
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a1018">
   <link rel="icon" href="${ctx.assetUrl('img/favicon.ico')}" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="${ctx.assetUrl('img/logo.svg')}">
   <link rel="stylesheet" href="${ctx.assetUrl('css/style.css')}">
 </head>
 <body class="page-404">
   <main class="error-page">
-    <img src="${ctx.assetUrl('img/logo.svg')}" width="56" height="56" alt="">
+    <img src="${ctx.assetUrl('img/logo.png')}" width="56" height="56" alt="">
     <p class="eyebrow">Error 404</p>
     <h1>Page not found</h1>
     <p class="error-lead">The page you are looking for does not exist or has moved. Pick a language to head back to the NetPicker overview.</p>

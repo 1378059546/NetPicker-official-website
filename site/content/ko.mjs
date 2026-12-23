@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: '버전', v: 'v0.1.0-test' },
-        { k: '파일 크기', v: '181,444,424바이트 (173 MiB)' },
+        { k: '파일 크기', v: '181,618,847바이트 (173 MiB)' },
         { k: '플랫폼', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: '라이선스', v: 'MIT' },
         { k: '출시일', v: '2026년 12월 21일' },
-        { k: '소스 커밋', v: 'b674274' },
+        { k: '소스 커밋', v: '9f7f6af' },
       ],
       checksumLink: 'GitHub의 SHA256SUMS.txt',
       sourceLink: 'GitHub에서 소스 둘러보기',
@@ -254,7 +254,7 @@ export default {
       title: '다운로드 확인',
       text: '다운로드한 zip의 SHA-256 해시를 아래 값 또는 릴리스의 SHA256SUMS.txt와 비교하세요. PowerShell에서 실행:',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: 'FD6317EF98FA7628FAE9ED93C2CAAAC68190AFF91407A77091F2B13A9E854C70',
+      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
     },
     before: {
       title: '설치 전에',

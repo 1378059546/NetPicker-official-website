@@ -1,107 +1,121 @@
-"""Generate raster icon assets for the NetPicker website.
+"""Generate NetPicker site logo, favicon, PWA and touch icons.
 
-The placeholder mark (rounded blue square with a stylised "N" and two
-network nodes) is drawn with Pillow so the site needs no design tools.
-Replace `site/assets/img/logo.svg` and the PNGs when the final brand
-logo is ready.
+Reads the hi-res transparent master logo from `brand/logo.png` and writes
+all raster site icons to `site/assets/img/`:
+
+- `logo.png`, `logo-64.png`      transparent logo for the header/footer/404
+- `favicon.ico`, `favicon-32.png` dark rounded tile with the logo, legible on
+                                   both light and dark browser chrome
+- `apple-touch-icon.png`         180px opaque tile (iOS applies its own mask)
+- `icon-192.png`, `icon-512.png` opaque PWA icons with the logo inside the
+                                  maskable safe zone
 
 Run from the repository root:
     python scripts/gen_icons.py
+
+Then regenerate the OG share images (`python scripts/gen_og.py`) and rebuild
+the site (`node scripts/build.mjs`).
 """
 from __future__ import annotations
 
+import io
 import os
+import struct
+
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+MASTER = os.path.join(ROOT, "brand", "logo.png")
 IMG_DIR = os.path.join(ROOT, "site", "assets", "img")
-S = 1024  # supersampled canvas
+
+BG = (10, 16, 24, 255)  # site background #0a1018
+TILE_RADIUS = 0.225     # rounded-square radius (~Fluent app icon)
+TILE_INSET = 0.95       # logo scale inside favicon tiles
+FULL_INSET = 0.84       # logo scale inside full-bleed PWA / touch icons
 
 
-def lerp(a: int, b: int, t: float) -> int:
-    return round(a + (b - a) * t)
+def resize_rgba(im: Image.Image, size: int) -> Image.Image:
+    """Resize RGBA with premultiplied alpha to avoid edge fringing."""
+    return im.convert("RGBa").resize((size, size), Image.LANCZOS).convert("RGBA")
 
 
-def make_master() -> Image.Image:
-    # Diagonal gradient background, rounded square.
-    grad = Image.new("RGBA", (S, S))
-    px = grad.load()
-    c0 = (111, 178, 255)   # #6fb2ff
-    c1 = (42, 102, 221)    # #2a66dd
-    for y in range(S):
-        for x in range(S):
-            t = (x + y) / (2 * (S - 1))
-            px[x, y] = (lerp(c0[0], c1[0], t), lerp(c0[1], c1[1], t), lerp(c0[2], c1[2], t), 255)
+def make_tile(master: Image.Image, size: int, inset: float, radius: float, bg=BG) -> Image.Image:
+    """Render the logo over a dark tile; radius=0 gives a full-bleed square."""
+    if size <= 128:
+        canvas_size = size * 4
+    elif size <= 256:
+        canvas_size = 1024
+    else:
+        canvas_size = max(size, 1024)
 
-    mask = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * 15 / 64), fill=255)
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    img.paste(grad, (0, 0), mask)
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+    if radius > 0:
+        draw.rounded_rectangle(
+            [0, 0, canvas_size - 1, canvas_size - 1],
+            radius=round(canvas_size * radius),
+            fill=bg,
+        )
+    else:
+        draw.rectangle([0, 0, canvas_size, canvas_size], fill=bg)
 
-    d = ImageDraw.Draw(img)
+    logo_size = round(canvas_size * inset)
+    logo = resize_rgba(master, logo_size)
+    offset = (canvas_size - logo_size) // 2
+    canvas.alpha_composite(logo, (offset, offset))
 
-    # Subtle inner highlight border.
-    d.rounded_rectangle(
-        [int(S * 0.012), int(S * 0.012), S - int(S * 0.012), S - int(S * 0.012)],
-        radius=int(S * 14.25 / 64),
-        outline=(255, 255, 255, 56),
-        width=max(2, int(S * 0.012)),
-    )
+    if canvas_size != size:
+        canvas = resize_rgba(canvas, size)
+    return canvas
 
-    # The "N": vertical left stroke, diagonal, vertical right stroke.
-    scale = S / 64
-    def p(x: float, y: float) -> tuple[int, int]:
-        return (round(x * scale), round(y * scale))
 
-    stroke = int(6.5 * scale)
-    w = (255, 255, 255, 255)
-    d.line([p(19, 46), p(19, 18), p(45, 46), p(45, 18)], fill=w, width=stroke, joint="curve")
-    for cx, cy in [(19, 46), (19, 18), (45, 46), (45, 18)]:
-        r = stroke / 2
-        d.ellipse([cx * scale - r, cy * scale - r, cx * scale + r, cy * scale + r], fill=w)
+def write_ico(path: str, images: list[Image.Image]) -> None:
+    """Write a multi-resolution ICO with PNG-compressed frames."""
+    frames = []
+    for im in images:
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        frames.append((im.size[0], buf.getvalue()))
 
-    # Network nodes at the open ends.
-    node = (53, 211, 154, 255)  # #35d39a
-    for cx, cy in [(19, 18), (45, 46)]:
-        r = 3.4 * scale
-        d.ellipse([cx * scale - r, cy * scale - r, cx * scale + r, cy * scale + r], fill=node)
+    header = struct.pack("<HHH", 0, 1, len(frames))
+    offset = 6 + 16 * len(frames)
+    entries = b""
+    payload = b""
+    for size, data in frames:
+        dim = 0 if size >= 256 else size
+        entries += struct.pack("<BBBBHHII", dim, dim, 0, 0, 1, 32, len(data), offset)
+        offset += len(data)
+        payload += data
+    with open(path, "wb") as f:
+        f.write(header + entries + payload)
+    print("wrote", path, "sizes", [s for s, _ in frames])
 
-    return img
+
+def save_png(im: Image.Image, name: str) -> None:
+    path = os.path.join(IMG_DIR, name)
+    im.save(path, "PNG", optimize=True)
+    print("wrote", path, im.size)
 
 
 def main() -> None:
     os.makedirs(IMG_DIR, exist_ok=True)
-    master = make_master()
+    master = Image.open(MASTER).convert("RGBA")
+    if master.size[0] != master.size[1]:
+        raise SystemExit(f"Master logo must be square, got {master.size}")
 
-    def save_png(size: int, name: str, opaque_bg: bool = False) -> None:
-        im = master.resize((size, size), Image.LANCZOS)
-        if opaque_bg:
-            bg = Image.new("RGBA", (size, size), (10, 16, 24, 255))
-            # Fill the full square with the gradient for touch icons that are
-            # masked by the OS, then draw the rounded mark on top.
-            grad = Image.new("RGBA", (size, size))
-            gp = grad.load()
-            for y in range(size):
-                for x in range(size):
-                    t = (x + y) / max(1, 2 * (size - 1))
-                    gp[x, y] = (lerp(111, 42, t), lerp(178, 102, t), lerp(255, 221, t), 255)
-            im = grad
-            mark = master.resize((size, size), Image.LANCZOS)
-            # Draw mark as-is (its rounded corners reveal the matching gradient, which is fine).
-            im.paste(mark, (0, 0), mark)
-        path = os.path.join(IMG_DIR, name)
-        im.save(path, "PNG")
-        print("wrote", path, im.size)
+    # Transparent logo for the dark site header/footer and 404 pages.
+    save_png(resize_rgba(master, 256), "logo.png")
+    save_png(resize_rgba(master, 64), "logo-64.png")
 
-    save_png(512, "icon-512.png")
-    save_png(192, "icon-192.png")
-    save_png(180, "apple-touch-icon.png", opaque_bg=True)
-    save_png(64, "logo-64.png")
-    save_png(32, "favicon-32.png")
+    # Favicons: dark rounded tile so the mark stays readable on light tabs.
+    save_png(make_tile(master, 32, TILE_INSET, TILE_RADIUS), "favicon-32.png")
+    ico_images = [make_tile(master, s, TILE_INSET, TILE_RADIUS) for s in (16, 24, 32, 48, 64)]
+    write_ico(os.path.join(IMG_DIR, "favicon.ico"), ico_images)
 
-    ico_path = os.path.join(IMG_DIR, "favicon.ico")
-    master.save(ico_path, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64)])
-    print("wrote", ico_path)
+    # PWA and Apple touch icons: full-bleed opaque tiles, logo in safe zone.
+    save_png(make_tile(master, 180, FULL_INSET, 0.0), "apple-touch-icon.png")
+    save_png(make_tile(master, 192, FULL_INSET, 0.0), "icon-192.png")
+    save_png(make_tile(master, 512, FULL_INSET, 0.0), "icon-512.png")
 
 
 if __name__ == "__main__":

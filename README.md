@@ -30,14 +30,16 @@ NetPicker（Windows 按应用分流与断网工具）的多语言官方网站源
 
 ```text
 .
+├─ brand/
+│  └─ logo.png               # 2048×2048 透明底 Logo 源文件（gen_icons.py 读取）
 ├─ docs/                     # 构建产物（已提交，GitHub Pages 从 main 分支 /docs 发布）
 ├─ scripts/
 │  ├─ build.mjs              # 构建入口：生成 docs/ 下所有 HTML 与索引文件
 │  ├─ templates.mjs          # 页面模板、头部 SEO/hreflang/JSON-LD、页脚
 │  ├─ site-config.mjs        # 站点 URL、语言、版本、下载地址、哈希等常量
 │  ├─ preview.mjs            # 本地预览服务器（模拟 /NetPicker-official-website 子路径）
-│  ├─ gen_icons.py           # 生成占位 Logo 的 PNG/ICO 图标（Pillow）
-│  └─ gen_og.py              # 生成 8 种语言的 1200×630 OG 分享图（Pillow）
+│  ├─ gen_icons.py           # 由 brand/logo.png 生成网站 Logo、favicon、PWA 图标
+│  └─ gen_og.py              # 使用 icon-512.png 生成 8 种语言的 1200×630 OG 图（Pillow）
 └─ site/
    ├─ content/               # 8 种语言的内容源文件（en/zh/ja/de/fr/es/it/ko.mjs）
    └─ assets/
@@ -82,16 +84,19 @@ node scripts/preview.mjs
 
 集中在 `scripts/site-config.mjs`：`VERSION`、`RELEASE_TAG`、`RELEASE_DATE`、`ZIP_NAME`、`ZIP_SIZE_BYTES`、`DOWNLOAD_URL`、`SHA256` 等。发新版本时更新这些常量，并同步各语言文案中出现的版本号、日期、文件大小和哈希值，然后重新构建。
 
-### 替换占位 Logo（上线后待办）
+### 替换 Logo（`brand/logo.png`）
 
-当前 Logo 是临时占位图（蓝底圆角方块 + 字母 N）。拿到正式 Logo 后：
+站点 Logo 已替换为正式设计稿：源文件为 `brand/logo.png`（2048×2048 透明底高清 PNG，不随 `docs/` 发布）。
 
-1. 替换 `site/assets/img/logo.svg`（页头、页脚、favicon 使用）。
-2. 将正式 Logo 的 PNG 源图放到合适位置，或直接修改/替换 `site/assets/img/` 下的图标：
-   - `favicon.ico`、`favicon-32.png`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png`、`logo-64.png`
-   - 现有 `scripts/gen_icons.py` 会按占位图形状重新生成这些文件；如果正式 Logo 是现成 PNG，建议直接用设计稿导出并覆盖上述尺寸，避免再运行占位生成脚本。
-3. 运行 `python scripts/gen_og.py` 重新生成 8 张 OG 分享图（脚本使用 Windows 字体与 Pillow，可按 `COPY` 修改分享图文字）。
-4. 运行 `node scripts/build.mjs` 并检查页头、页脚、favicon 与 OG 图。
+更换或调整 Logo 后，按以下顺序重新生成并构建：
+
+1. 用新图覆盖 `brand/logo.png`（建议透明底正方形 PNG）。
+2. 运行 `python scripts/gen_icons.py`，按需调整脚本顶部的 `TILE_INSET`、`FULL_INSET`、`TILE_RADIUS`：
+   - `logo.png`、`logo-64.png`：透明 Logo，用于页头、页脚与 404 页
+   - `favicon.ico`、`favicon-32.png`：深色圆角方块底 + Logo，浅色/深色标签栏都清晰
+   - `apple-touch-icon.png`、`icon-192.png`、`icon-512.png`：深色不透明全幅底，Logo 位于安全区
+3. 运行 `python scripts/gen_og.py` 重新生成 8 张 1200×630 OG 分享图（使用 `icon-512.png`；需要 Pillow 和 Windows 字体，其他系统可用 `NP_FONT_DIR` 指定字体目录）。
+4. 运行 `node scripts/build.mjs` 并检查页头、页脚、favicon、manifest 与 OG 图。
 
 ### 截图与 OG 图
 
