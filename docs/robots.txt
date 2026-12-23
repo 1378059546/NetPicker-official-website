@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1378059546.github.io/NetPicker-official-website/sitemap.xml

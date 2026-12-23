@@ -1,0 +1,22 @@
+{
+  "name": "NetPicker — Per-App Split Routing & Internet Blocker",
+  "short_name": "NetPicker",
+  "description": "Open-source WFP kernel driver that binds each Windows app to the network adapter you choose — or blocks its internet completely.",
+  "start_url": "./en/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1018",
+  "theme_color": "#0a1018",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

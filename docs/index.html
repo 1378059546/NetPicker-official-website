@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPicker — Per-App Split Routing &amp; Internet Blocker for Windows</title>
+  <meta name="description" content="NetPicker uses a Windows Filtering Platform (WFP) kernel driver to bind each app to the adapter you choose or block its internet entirely.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#0a1018">
+  <link rel="canonical" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/">
+  <link rel="alternate" hreflang="en" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/">
+  <link rel="alternate" hreflang="ja" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ja/">
+  <link rel="alternate" hreflang="de" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/de/">
+  <link rel="alternate" hreflang="fr" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/fr/">
+  <link rel="alternate" hreflang="es" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/">
+  <link rel="alternate" hreflang="it" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/it/">
+  <link rel="alternate" hreflang="ko" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/">
+  <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script>
+    (function () {
+      var supported = ["en","zh","ja","de","fr","es","it","ko"];
+      var map = { zh: 'zh', ja: 'ja', de: 'de', fr: 'fr', es: 'es', it: 'it', ko: 'ko' };
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      var target = 'en';
+      for (var i = 0; i < list.length; i++) {
+        var base = String(list[i] || '').toLowerCase().split('-')[0];
+        if (map[base] && supported.indexOf(map[base]) !== -1) { target = map[base]; break; }
+      }
+      location.replace('./' + target + '/');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="1; url=./en/"></noscript>
+</head>
+<body class="page-404">
+  <main class="error-page">
+    <img src="./assets/img/logo.svg" width="56" height="56" alt="">
+    <h1>NetPicker</h1>
+    <p>Choose your language to continue.</p>
+    <ul class="lang-fallback">
+        <li><a href="./en/" hreflang="en" lang="en">English</a></li>
+        <li><a href="./zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+        <li><a href="./ja/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="./de/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="./fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="./es/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="./it/" hreflang="it" lang="it">Italiano</a></li>
+        <li><a href="./ko/" hreflang="ko" lang="ko">한국어</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="./en/">English</a></p>
+  </main>
+</body>
+</html>

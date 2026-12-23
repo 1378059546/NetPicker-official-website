@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPicker 使用指南 — Windows 按应用路由与应用断网</title>
+  <meta name="description" content="如何在 Windows 上使用 NetPicker：通过 WFP 将应用绑定到网络适配器、阻断应用联网，了解严格与兼容模式、数据文件及已知限制。">
+  <meta name="keywords" content="NetPicker 指南, Windows 按应用路由教程, 应用绑定网卡, 禁止应用联网 Windows, ForceBindIP 替代指南, WFP 分流">
+  <meta name="author" content="NetPicker contributors">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/">
+  <link rel="alternate" hreflang="en" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/">
+  <link rel="alternate" hreflang="ja" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ja/guide/">
+  <link rel="alternate" hreflang="de" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/de/guide/">
+  <link rel="alternate" hreflang="fr" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/fr/guide/">
+  <link rel="alternate" hreflang="es" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/">
+  <link rel="alternate" hreflang="it" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/it/guide/">
+  <link rel="alternate" hreflang="ko" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="icon" href="/NetPicker-official-website/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/NetPicker-official-website/assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/NetPicker-official-website/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/NetPicker-official-website/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/NetPicker-official-website/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetPicker">
+  <meta property="og:title" content="NetPicker 使用指南 — Windows 按应用路由与应用断网">
+  <meta property="og:description" content="如何在 Windows 上使用 NetPicker：通过 WFP 将应用绑定到网络适配器、阻断应用联网，了解严格与兼容模式、数据文件及已知限制。">
+  <meta property="og:url" content="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NetPicker — Windows 按应用分流与断网工具">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetPicker 使用指南 — Windows 按应用路由与应用断网">
+  <meta name="twitter:description" content="如何在 Windows 上使用 NetPicker：通过 WFP 将应用绑定到网络适配器、阻断应用联网，了解严格与兼容模式、数据文件及已知限制。">
+  <meta name="twitter:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/zh.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/NetPicker-official-website/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"概览","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"按应用路由与断网，一步一步教你","description":"如何在 Windows 上使用 NetPicker：通过 WFP 将应用绑定到网络适配器、阻断应用联网，了解严格与兼容模式、数据文件及已知限制。","inLanguage":"zh-Hans","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"publisher":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"mainEntityOfPage":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/","about":{"@type":"SoftwareApplication","name":"NetPicker"}}</script>
+</head>
+<body class="page-guide">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/NetPicker-official-website/zh/" aria-label="NetPicker">
+      <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">NetPicker</span>
+      <span class="brand-version">v0.1.0-test</span>
+    </a>
+    <nav class="main-nav" id="primary-nav" aria-label="Primary">
+      <div class="main-nav-links">
+        <a class="nav-link" href="/NetPicker-official-website/zh/">概览</a>
+        <a class="nav-link" href="/NetPicker-official-website/zh/download/">下载</a>
+        <a class="nav-link is-active" href="/NetPicker-official-website/zh/guide/" aria-current="page">使用指南</a>
+        <a class="nav-link" href="/NetPicker-official-website/zh/faq/">常见问题</a>
+      </div>
+      <a class="nav-mobile-source" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>GitHub 仓库</span><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" data-lang-switch>
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="menu" aria-label="语言: 简体中文" data-lang-toggle>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+          <span>中文</span>
+          <svg class="icon lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu" hidden data-lang-menu>
+          <a class="lang-option" href="/NetPicker-official-website/en/guide/" hreflang="en" lang="en" role="menuitem"><span class="lang-option-name">English</span></a>
+          <a class="lang-option is-current" href="/NetPicker-official-website/zh/guide/" hreflang="zh-Hans" lang="zh-Hans" role="menuitem" aria-current="true"><span class="lang-option-name">简体中文</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+          <a class="lang-option" href="/NetPicker-official-website/ja/guide/" hreflang="ja" lang="ja" role="menuitem"><span class="lang-option-name">日本語</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/de/guide/" hreflang="de" lang="de" role="menuitem"><span class="lang-option-name">Deutsch</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/fr/guide/" hreflang="fr" lang="fr" role="menuitem"><span class="lang-option-name">Français</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/es/guide/" hreflang="es" lang="es" role="menuitem"><span class="lang-option-name">Español</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/it/guide/" hreflang="it" lang="it" role="menuitem"><span class="lang-option-name">Italiano</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ko/guide/" hreflang="ko" lang="ko" role="menuitem"><span class="lang-option-name">한국어</span></a>
+        </div>
+      </div>
+      <a class="icon-btn header-github" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg></a>
+      <a class="btn btn-primary btn-sm header-cta" href="/NetPicker-official-website/zh/download/">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>下载</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单" data-nav-toggle>
+        <span class="nav-toggle-open"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle-close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main id="main" tabindex="-1">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">使用指南</p>
+        <h1>按应用路由与断网，一步一步教你</h1>
+        <p class="lead">从首次启动到高级行为：NetPicker 如何路由流量、规则如何生效、数据存放在哪里，以及测试版有哪些预期表现。</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container guide-layout">
+        <aside class="guide-toc">
+          <nav aria-label="本页目录">
+            <p class="toc-title">本页目录</p>
+            <ol>
+            <li><a href="#how-it-works">NetPicker 的工作原理</a></li>
+            <li><a href="#split-routing">分流：把应用绑定到网卡</a></li>
+            <li><a href="#app-blocking">阻断应用联网</a></li>
+            <li><a href="#monitoring">流量监控与累计统计</a></li>
+            <li><a href="#tray-and-autostart">系统托盘、开机自启与界面语言</a></li>
+            <li><a href="#data-files">数据文件与备份</a></li>
+            <li><a href="#limitations">已知限制与兼容性</a></li>
+            <li><a href="#from-source">从源码运行与构建</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <article class="guide-article">
+        <section class="guide-section reveal" id="how-it-works">
+          <h2>NetPicker 的工作原理</h2>
+          <p>NetPicker 由两部分组成：Qt Quick 桌面界面，以及 Windows 过滤平台（WFP）内核驱动和一个轻量辅助服务。当你把应用添加到目标适配器或阻断列表时，规则会被合并并下发到驱动，立即生效。</p>
+          <p>分流通过 WFP 的 <code>ALE_BIND_REDIRECT</code> 与 <code>ALE_CONNECT_REDIRECT</code> 重定向回调实现，并辅以 <code>ALE_AUTH_CONNECT</code> 守卫。UDP 和 TCP 流会被绑定到目标适配器的地址，被阻断的应用则在任何连接建立之前就被拦下。整个过程不涉及代理服务器、回环隧道或抓包驱动。</p>
+          
+          <ul class="guide-list"><li>目标适配器不可达、被禁用或缺少所需的 IPv4/IPv6 地址？被绑定的应用会被阻断，而不是走默认路由。</li><li>看门狗约每 0.18 秒检查一次适配器可用性并跟随 IP 变化。使用旧地址的旧套接字会持续被阻断，直到应用重新连接。</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="split-routing">
+          <h2>分流：把应用绑定到网卡</h2>
+          <p>当某个应用需要走特定出口，而系统其余部分保持默认路由时，就适合使用分流——例如让游戏走 USB 共享网络，而浏览器继续使用 Wi-Fi。</p>
+          <ol class="guide-steps"><li><h3>选择目标适配器</h3><p>在“按应用路由”页面顶部选择适配器（列表包含 Wi-Fi、以太网、USB 网络共享等）。卡片会显示其地址、实时速率、60 秒曲线和累计流量。</p></li><li><h3>添加应用</h3><p>把 <code>.exe</code> 或 <code>.lnk</code> 拖到“已绑定应用”卡片上，或点击添加按钮。选择器会列出已安装和正在运行的应用，支持搜索及“全部 / 运行中 / 已安装”筛选；“浏览”会打开 Windows 原生文件对话框。快捷方式会解析到真实可执行文件。</p></li><li><h3>检查关联进程</h3><p>NetPicker 会扫描应用的安装目录（必要时向上回溯一到两级），自动加入更新程序、辅助程序等关联可执行文件，最多共 8 个。它们会折叠在“N 个关联”标签下——点击可展开，也可以只操作某一个关联项。</p></li><li><h3>选择严格或兼容模式</h3><p>严格模式（默认）会改写通配符和显式单播绑定，UDP 应用（如游戏和即时通讯）必须使用此模式。兼容模式只改写通配符绑定；显式的非目标绑定会被故障关闭，而不是回退。</p></li><li><h3>修改规则后重启应用</h3><p>新规则立即生效，但在修改前已建立的套接字需要完全重启应用才能应用新规则。在此之前，严格模式会阻断旧源地址，而不是让它们经默认适配器泄漏。</p></li></ol>
+          
+          
+          <p class="guide-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><span>已绑定列表只显示绑定到当前所选适配器的应用。绑定到其他适配器的应用会被隐藏，并在卡片副标题中显示数量；切换适配器不会移动已有绑定。</span></p>
+        </section>
+        <section class="guide-section reveal" id="app-blocking">
+          <h2>阻断应用联网</h2>
+          <p>“应用断网”页面可以彻底切断某个应用的网络——适用于让人分心的游戏、启动器、遥测频繁的工具，或用来测试应用离线时的表现。</p>
+          
+          <ul class="guide-list"><li>把应用从本地列表移到阻断列表，或通过手动浏览、拖放添加任意 <code>.exe</code> 或 <code>.lnk</code>。</li><li>每个被阻断的应用都会成为一条零目标严格规则。已有的 TCP/UDP 流会被 <code>FwpsFlowAbort0</code> 中止，新连接会在 <code>ALE_AUTH_CONNECT</code> 被拒绝。</li><li>关联进程会自动成组，并显示为“N 个关联”标签；把主应用拖回来可恢复整组，也可以单独恢复某个关联项。</li><li>像 <code>winget.exe</code> 或 <code>WindowsPackageManagerServer.exe</code> 这样的共享组件可能会影响使用它们的其他应用——必要时展开分组，只恢复那一项。</li><li>如果同一个应用既被路由又被阻断，以阻断为准。解除阻断后，原有的路由规则会重新生效。</li><li>列表保存在 <code>blocked_apps.json</code> 中，NetPicker 下次运行时会自动恢复。</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="monitoring">
+          <h2>流量监控与累计统计</h2>
+          <p>适配器卡片显示实时上传/下载速率、60 秒曲线以及开始统计以来的累计字节数。累计值会跨重启保存在 <code>traffic_stats.json</code> 中，可在卡片上重置，不影响规则或实时速率。</p>
+          
+          <ul class="guide-list"><li>按应用速率依赖管理员级 TCP ESTATS，仅覆盖 IPv4 TCP 连接。纯 UDP、仅 IPv6 或空闲连接即使路由生效，也可能显示 0 B/s。</li><li>适配器速率和累计流量来自系统接口计数器。</li><li>“活动连接”卡片列出已绑定应用的当前套接字，包括本地地址、远程地址和状态。</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="tray-and-autostart">
+          <h2>系统托盘、开机自启与界面语言</h2>
+          <p>默认情况下，关闭 NetPicker 窗口会将其最小化到系统托盘，规则继续运行。左键单击或双击托盘图标可重新打开窗口；右键可“显示窗口”或“退出”并释放规则。如果关闭了最小化选项，关闭时会要求确认并退出。</p>
+          
+          <ul class="guide-list"><li>退出会清除活动内核规则，但保留 <code>rules.json</code>、<code>blocked_apps.json</code> 和 <code>settings.json</code>，下次启动时自动恢复。</li><li>启用“随 Windows 启动”会创建提权登录任务 <code>NetPickerAutostart</code>，以最小化到托盘的方式启动 NetPicker。</li><li>界面语言可在设置中即时切换简体中文、English 或日本語，并保存到 <code>settings.json</code>。</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="data-files">
+          <h2>数据文件与备份</h2>
+          <p>NetPicker 将配置存放在 <code>C:\ProgramData\NetPicker</code> 下。复制这些 JSON 文件即可备份或迁移规则；驱动自身则在 <code>HKLM\SOFTWARE\NetPicker\RuleSetV1</code> 中保存一份持久化规则块。</p>
+          
+          
+          <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">路径</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row"><code>C:\ProgramData\NetPicker\rules.json</code></th><td>分流规则、目标适配器地址、模式及关联进程分组</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\blocked_apps.json</code></th><td>被阻断的应用及关联进程分组</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\settings.json</code></th><td>托盘、自启与界面语言偏好</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\traffic_stats.json</code></th><td>各适配器累计上传与下载字节数</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\icons\</code></th><td>已提取应用图标的缓存</td></tr></tbody></table></div>
+          
+        </section>
+        <section class="guide-section reveal" id="limitations">
+          <h2>已知限制与兼容性</h2>
+          <p>NetPicker 目前是技术预览版。在依赖它处理重要工作之前，请先了解以下限制。</p>
+          
+          <ul class="guide-list"><li>测试签名驱动：必须关闭安全启动并开启 Windows 测试模式。不适合敏感、共享或公司管理的电脑。</li><li>共享规则额度：分流与断网应用共用最多 512 条内核规则，关联进程同样占用额度。额度用尽时会保留主应用并显示警告。</li><li>尚未实现 UWP / AppContainer 包标识匹配；UWP 应用可能无法路由或断网。</li><li>按应用速率仅限 IPv4 TCP ESTATS；UDP 和 IPv6 的按应用速率可能显示 0 B/s。</li><li>仅在 Windows 10 22H2 和 Windows 11 x64 上验证，其他 Windows 版本及 ARM64 未经过测试。</li><li>反作弊或受保护进程可能拒绝与测试签名驱动同时运行（例如要求开启安全启动的游戏）。</li><li>绑定仅对新连接生效；规则建立前已存在的 UDP 流需要重启应用才能被改写。</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="from-source">
+          <h2>从源码运行与构建</h2>
+          <p>开发者可以使用 Python 3.12 x64、PySide6 6.12、psutil 和 pywin32 从源码运行 NetPicker。驱动和辅助服务使用 Windows SDK/WDK 和 Visual Studio Build Tools 构建；完整步骤见仓库文档。</p>
+          
+          <ul class="guide-list"><li>克隆仓库：<code>git clone https://github.com/1378059546/NetPicker-Windows-Per-App-Router.git</code></li><li>安装依赖 <code>pip install -r requirements.txt</code>，然后用 <code>python netpicker_main.py</code> 启动应用。</li><li>使用 <code>python netpicker_main.py --demo</code> 可在不接触 WFP 驱动的情况下浏览界面。</li><li>打包与驱动构建细节见仓库 README、<code>docs/wfp-poc0-build.md</code> 和 <code>packaging/NetPicker.spec</code>。</li></ul>
+          
+          
+        </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>准备好试用 NetPicker 了吗？</h2>
+          <p>下载测试整合包，或在 GitHub 上浏览源代码。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases/download/v0.1.0-test/NetPicker-friend-test.zip" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg><span>下载 Windows 版</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>查看源码</span></a>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/NetPicker-official-website/zh/" aria-label="NetPicker">
+        <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="" loading="lazy">
+        <span class="brand-name">NetPicker</span>
+      </a>
+      <p class="footer-blurb">面向 Windows 10 与 11 的内核级按应用分流与断网工具。</p>
+      <p class="footer-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>测试签名 · v0.1.0-test</span></p>
+    </div>
+    <nav class="footer-col" aria-label="产品">
+      <h2>产品</h2>
+      <ul>
+          <li><a href="/NetPicker-official-website/zh/">概览</a></li>
+          <li><a href="/NetPicker-official-website/zh/download/">下载</a></li>
+          <li><a href="/NetPicker-official-website/zh/guide/">使用指南</a></li>
+          <li><a href="/NetPicker-official-website/zh/faq/">常见问题</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="资源">
+      <h2>资源</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases" target="_blank" rel="noopener">版本发布</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router#readme" target="_blank" rel="noopener">文档</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/docs/wfp-compat-matrix.md" target="_blank" rel="noopener">WFP 兼容性说明</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="项目">
+      <h2>项目</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener">源代码</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可证</a></li>
+          <li><a href="/NetPicker-official-website/zh/download/#verify">校验下载文件</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>NetPicker 是基于 MIT 许可证的开源软件。当前内核驱动为测试签名版本，仅适合个人测试；安装前请阅读安全说明。</p>
+    <p class="footer-copy">© 2026 NetPicker 贡献者。</p>
+  </div>
+</footer>
+  <script src="/NetPicker-official-website/assets/js/main.js" defer></script>
+</body>
+</html>

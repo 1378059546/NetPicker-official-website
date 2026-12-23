@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPicker 가이드 — Windows 앱별 라우팅 및 앱 차단</title>
+  <meta name="description" content="Windows에서 NetPicker 사용하기: WFP로 앱을 네트워크 어댑터에 연결, 앱 인터넷 차단, 엄격 및 호환 모드 이해, 데이터 파일과 알려진 제한.">
+  <meta name="keywords" content="NetPicker 가이드, Windows 앱별 라우팅 튜토리얼, 애플리케이션을 네트워크 어댑터에 연결, Windows 앱 인터넷 차단, ForceBindIP 대안 가이드, WFP 분할 라우팅">
+  <meta name="author" content="NetPicker contributors">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/">
+  <link rel="alternate" hreflang="en" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/">
+  <link rel="alternate" hreflang="ja" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ja/guide/">
+  <link rel="alternate" hreflang="de" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/de/guide/">
+  <link rel="alternate" hreflang="fr" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/fr/guide/">
+  <link rel="alternate" hreflang="es" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/">
+  <link rel="alternate" hreflang="it" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/it/guide/">
+  <link rel="alternate" hreflang="ko" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="icon" href="/NetPicker-official-website/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/NetPicker-official-website/assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/NetPicker-official-website/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/NetPicker-official-website/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/NetPicker-official-website/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetPicker">
+  <meta property="og:title" content="NetPicker 가이드 — Windows 앱별 라우팅 및 앱 차단">
+  <meta property="og:description" content="Windows에서 NetPicker 사용하기: WFP로 앱을 네트워크 어댑터에 연결, 앱 인터넷 차단, 엄격 및 호환 모드 이해, 데이터 파일과 알려진 제한.">
+  <meta property="og:url" content="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/ko.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NetPicker — Windows 앱별 분할 라우팅 및 인터넷 차단">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetPicker 가이드 — Windows 앱별 라우팅 및 앱 차단">
+  <meta name="twitter:description" content="Windows에서 NetPicker 사용하기: WFP로 앱을 네트워크 어댑터에 연결, 앱 인터넷 차단, 엄격 및 호환 모드 이해, 데이터 파일과 알려진 제한.">
+  <meta name="twitter:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/ko.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/NetPicker-official-website/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"개요","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"앱별 라우팅과 차단, 단계별 안내","description":"Windows에서 NetPicker 사용하기: WFP로 앱을 네트워크 어댑터에 연결, 앱 인터넷 차단, 엄격 및 호환 모드 이해, 데이터 파일과 알려진 제한.","inLanguage":"ko","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"publisher":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"mainEntityOfPage":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/","about":{"@type":"SoftwareApplication","name":"NetPicker"}}</script>
+</head>
+<body class="page-guide">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/NetPicker-official-website/ko/" aria-label="NetPicker">
+      <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">NetPicker</span>
+      <span class="brand-version">v0.1.0-test</span>
+    </a>
+    <nav class="main-nav" id="primary-nav" aria-label="Primary">
+      <div class="main-nav-links">
+        <a class="nav-link" href="/NetPicker-official-website/ko/">개요</a>
+        <a class="nav-link" href="/NetPicker-official-website/ko/download/">다운로드</a>
+        <a class="nav-link is-active" href="/NetPicker-official-website/ko/guide/" aria-current="page">가이드</a>
+        <a class="nav-link" href="/NetPicker-official-website/ko/faq/">FAQ</a>
+      </div>
+      <a class="nav-mobile-source" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>GitHub 저장소</span><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" data-lang-switch>
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="menu" aria-label="언어: 한국어" data-lang-toggle>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+          <span>KO</span>
+          <svg class="icon lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu" hidden data-lang-menu>
+          <a class="lang-option" href="/NetPicker-official-website/en/guide/" hreflang="en" lang="en" role="menuitem"><span class="lang-option-name">English</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/zh/guide/" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span class="lang-option-name">简体中文</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ja/guide/" hreflang="ja" lang="ja" role="menuitem"><span class="lang-option-name">日本語</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/de/guide/" hreflang="de" lang="de" role="menuitem"><span class="lang-option-name">Deutsch</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/fr/guide/" hreflang="fr" lang="fr" role="menuitem"><span class="lang-option-name">Français</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/es/guide/" hreflang="es" lang="es" role="menuitem"><span class="lang-option-name">Español</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/it/guide/" hreflang="it" lang="it" role="menuitem"><span class="lang-option-name">Italiano</span></a>
+          <a class="lang-option is-current" href="/NetPicker-official-website/ko/guide/" hreflang="ko" lang="ko" role="menuitem" aria-current="true"><span class="lang-option-name">한국어</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+        </div>
+      </div>
+      <a class="icon-btn header-github" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener" aria-label="GitHub 저장소" title="GitHub 저장소"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg></a>
+      <a class="btn btn-primary btn-sm header-cta" href="/NetPicker-official-website/ko/download/">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>다운로드</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기" data-label-open="메뉴 열기" data-label-close="메뉴 닫기" data-nav-toggle>
+        <span class="nav-toggle-open"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle-close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main id="main" tabindex="-1">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">가이드</p>
+        <h1>앱별 라우팅과 차단, 단계별 안내</h1>
+        <p class="lead">첫 실행부터 고급 동작까지: NetPicker가 트래픽을 라우팅하는 방식, 규칙이 작동하는 방식, 데이터 저장 위치, 테스트 빌드에서 기대할 수 있는 것.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container guide-layout">
+        <aside class="guide-toc">
+          <nav aria-label="이 페이지의 목차">
+            <p class="toc-title">이 페이지의 목차</p>
+            <ol>
+            <li><a href="#how-it-works">NetPicker 작동 방식</a></li>
+            <li><a href="#split-routing">분할 라우팅: 앱을 어댑터에 연결</a></li>
+            <li><a href="#app-blocking">앱의 인터넷 차단</a></li>
+            <li><a href="#monitoring">트래픽 모니터링과 누적 합계</a></li>
+            <li><a href="#tray-and-autostart">트레이, 자동 시작, 언어</a></li>
+            <li><a href="#data-files">데이터 파일과 백업</a></li>
+            <li><a href="#limitations">알려진 제한과 호환성</a></li>
+            <li><a href="#from-source">소스에서 실행 및 빌드</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <article class="guide-article">
+        <section class="guide-section reveal" id="how-it-works">
+          <h2>NetPicker 작동 방식</h2>
+          <p>NetPicker는 Qt Quick 데스크톱 인터페이스와 소형 도우미 서비스가 함께 있는 Windows Filtering Platform(WFP) 커널 드라이버, 두 부분으로 구성됩니다. 앱을 대상 어댑터나 차단 목록에 추가하면 규칙이 병합되어 드라이버로 전달되고 즉시 적용됩니다.</p>
+          <p>분할 라우팅은 <code>ALE_BIND_REDIRECT</code>와 <code>ALE_CONNECT_REDIRECT</code>의 WFP 리디렉션 콜아웃, 그리고 <code>ALE_AUTH_CONNECT</code> 가드를 사용합니다. UDP와 TCP 흐름은 대상 어댑터의 주소에 바인딩되고 차단된 앱은 연결이 생성되기 전에 중지됩니다. 프록시 서버, 루프백 터널, 패킷 캡처 드라이버는 관여하지 않습니다.</p>
+          
+          <ul class="guide-list"><li>대상 어댑터에 연결할 수 없거나 비활성화되었거나 필요한 IPv4/IPv6 주소가 없나요? 연결된 앱은 기본 경로로 보내지지 않고 차단됩니다.</li><li>워치독이 약 0.18초마다 어댑터 가용성을 확인하고 변경된 IP 주소를 따라갑니다. 이전 주소의 오래된 소켓은 앱이 다시 연결할 때까지 차단된 상태로 유지됩니다.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="split-routing">
+          <h2>분할 라우팅: 앱을 어댑터에 연결</h2>
+          <p>한 앱이 특정 업링크를 사용해야 하고 나머지 시스템은 기본 경로를 유지해야 할 때 분할 라우팅을 사용하세요. 예를 들어 브라우저는 Wi-Fi에 두고 게임만 USB 테더링으로 보내는 경우입니다.</p>
+          <ol class="guide-steps"><li><h3>대상 어댑터 선택</h3><p>앱별 라우팅 페이지 상단에서 어댑터를 선택하세요(Wi-Fi, Ethernet, USB 테더링 등이 나열됩니다). 카드에는 주소, 실시간 속도, 60초 곡선, 누적 트래픽이 표시됩니다.</p></li><li><h3>애플리케이션 추가</h3><p><code>.exe</code> 또는 <code>.lnk</code>를 연결된 앱 카드로 끌어다 놓거나 추가 버튼을 사용하세요. 선택기는 설치 및 실행 중인 앱을 검색과 모든 앱 / 실행 중 / 설치됨 필터로 보여주며, 찾아보기는 Windows 기본 파일 대화 상자를 엽니다. 바로 가기는 실제 실행 파일로 확인됩니다.</p></li><li><h3>관련 프로세스 검토</h3><p>NetPicker는 제품 설치 디렉터리(필요 시 위로 한두 단계까지)를 검사하여 업데이터, 도우미 등 관련 실행 파일을 최대 8개까지 추가합니다. 행은 &quot;관련 N개&quot; 알약 아래 접힙니다. 클릭하여 펼치거나 관련 행 하나만 다룰 수 있습니다.</p></li><li><h3>엄격 또는 호환 모드 선택</h3><p>엄격(기본값)은 와일드카드 및 명시적 유니캐스트 바인딩을 다시 쓰며, 게임과 메신저 같은 UDP 앱에 필요합니다. 호환은 와일드카드 바인딩만 다시 씁니다. 명시적인 비대상 바인딩은 되돌아가지 않고 fail-closed로 처리됩니다.</p></li><li><h3>규칙 변경 후 앱 재시작</h3><p>새 규칙은 즉시 적용되지만 변경 전에 생성된 소켓은 앱을 완전히 재시작해야 합니다. 그때까지 엄격 모드는 이전 소스 주소를 기본 어댑터로 유출시키지 않고 차단합니다.</p></li></ol>
+          
+          
+          <p class="guide-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><span>연결된 앱 목록은 현재 선택한 어댑터에 연결된 앱만 보여줍니다. 다른 어댑터에 연결된 앱은 카드 부제의 숫자와 함께 숨겨지며, 어댑터를 전환해도 기존 연결이 이동하지 않습니다.</span></p>
+        </section>
+        <section class="guide-section reveal" id="app-blocking">
+          <h2>앱의 인터넷 차단</h2>
+          <p>앱 차단 페이지는 애플리케이션을 네트워크에서 완전히 차단합니다. 집중을 방해하는 게임, 런처, 텔레메트리가 많은 도구를 막거나 앱이 오프라인에서 어떻게 동작하는지 시험할 때 유용합니다.</p>
+          
+          <ul class="guide-list"><li>앱을 로컬 목록에서 차단 목록으로 옮기거나, 직접 찾아보거나 끌어다 놓아 <code>.exe</code> 또는 <code>.lnk</code>를 추가하세요.</li><li>차단된 각 앱은 대상이 없는 엄격 규칙이 됩니다. 기존 TCP/UDP 흐름은 <code>FwpsFlowAbort0</code>로 중단되고 새 연결은 <code>ALE_AUTH_CONNECT</code>에서 거부됩니다.</li><li>관련 프로세스는 자동으로 그룹화되어 &quot;관련 N개&quot; 알약으로 표시됩니다. 기본 앱을 되돌리면 그룹 전체가 복원되며, 관련 행 하나만 따로 복원할 수도 있습니다.</li><li><code>winget.exe</code> 또는 <code>WindowsPackageManagerServer.exe</code> 같은 공유 구성 요소는 이를 사용하는 다른 앱에도 영향을 줄 수 있습니다. 그룹을 펼치고 필요하면 해당 행만 복원하세요.</li><li>같은 앱이 라우팅과 차단에 모두 있으면 차단이 우선합니다. 차단을 해제하면 기존 라우팅 규칙이 다시 활성화됩니다.</li><li>목록은 <code>blocked_apps.json</code>에 저장되며 다음에 NetPicker가 실행될 때 복원됩니다.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="monitoring">
+          <h2>트래픽 모니터링과 누적 합계</h2>
+          <p>어댑터 카드는 실시간 업로드 및 다운로드 속도, 60초 그래프, 추적 시작 이후의 누적 바이트를 보여줍니다. 합계는 <code>traffic_stats.json</code>에 저장되어 재시작 후에도 유지되며 카드에서 규칙이나 실시간 속도에 영향을 주지 않고 초기화할 수 있습니다.</p>
+          
+          <ul class="guide-list"><li>앱별 속도는 관리자 권한의 TCP ESTATS를 사용하며 IPv4 TCP 연결만 다룹니다. 순수 UDP, IPv6 전용, 유휴 연결은 라우팅이 작동해도 0 B/s로 표시될 수 있습니다.</li><li>어댑터 속도와 누적 합계는 시스템 인터페이스 카운터에서 가져옵니다.</li><li>활성 연결 카드는 연결된 앱의 활성 소켓과 로컬 주소, 원격 주소, 상태를 나열합니다.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="tray-and-autostart">
+          <h2>트레이, 자동 시작, 언어</h2>
+          <p>기본적으로 NetPicker 창을 닫으면 시스템 트레이로 최소화되어 규칙이 계속 실행됩니다. 트레이 아이콘을 왼쪽 클릭하거나 더블 클릭하면 창이 다시 열리고, 오른쪽 클릭하면 창 표시 또는 종료 및 규칙 해제를 선택할 수 있습니다. 최소화 옵션이 꺼져 있으면 닫을 때 확인을 요청하고 종료합니다.</p>
+          
+          <ul class="guide-list"><li>종료하면 활성 커널 규칙이 지워지지만 <code>rules.json</code>, <code>blocked_apps.json</code>, <code>settings.json</code>은 유지되어 다음 실행 시 복원됩니다.</li><li>Windows 시작 시 실행을 켜면 관리자 권한 로그온 작업 <code>NetPickerAutostart</code>이 생성되어 NetPicker가 트레이로 최소화된 상태로 시작됩니다.</li><li>인터페이스 언어는 설정에서 중국어 간체, 영어, 일본어 사이를 즉시 전환할 수 있으며 <code>settings.json</code>에 저장됩니다.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="data-files">
+          <h2>데이터 파일과 백업</h2>
+          <p>NetPicker는 구성을 <code>C:\ProgramData\NetPicker</code>에 저장합니다. 규칙을 백업하거나 이전하려면 JSON 파일을 복사하세요. 드라이버는 자체적으로 <code>HKLM\SOFTWARE\NetPicker\RuleSetV1</code>에 영구 규칙 블록을 유지합니다.</p>
+          
+          
+          <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">경로</th><th scope="col">용도</th></tr></thead><tbody><tr><th scope="row"><code>C:\ProgramData\NetPicker\rules.json</code></th><td>분할 라우팅 규칙, 대상 어댑터 주소, 모드, 관련 그룹</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\blocked_apps.json</code></th><td>차단된 앱과 관련 프로세스 그룹</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\settings.json</code></th><td>트레이, 자동 시작, 인터페이스 언어 설정</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\traffic_stats.json</code></th><td>어댑터별 누적 업로드 및 다운로드 바이트</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\icons\</code></th><td>추출한 애플리케이션 아이콘 캐시</td></tr></tbody></table></div>
+          
+        </section>
+        <section class="guide-section reveal" id="limitations">
+          <h2>알려진 제한과 호환성</h2>
+          <p>NetPicker는 기술 미리 보기입니다. 중요한 작업에 의존하기 전에 이 제한을 읽어보세요.</p>
+          
+          <ul class="guide-list"><li>테스트 서명 드라이버: Secure Boot를 끄고 Windows 테스트 모드를 켜야 합니다. 민감하거나 공유되거나 회사에서 관리하는 컴퓨터에는 적합하지 않습니다.</li><li>공유 규칙 예산: 분할 라우팅과 차단된 앱은 최대 512개의 커널 규칙을 공유하며 관련 프로세스도 한도를 차지합니다. 공간이 부족하면 기본 앱은 유지되고 경고가 표시됩니다.</li><li>UWP/AppContainer 패키지 ID 일치는 아직 구현되지 않았습니다. UWP 앱은 라우팅이나 차단이 되지 않을 수 있습니다.</li><li>앱별 속도는 IPv4 TCP ESTATS로 제한됩니다. UDP 및 IPv6 앱별 속도는 0 B/s로 표시될 수 있습니다.</li><li>Windows 10 22H2와 Windows 11 x64에서만 검증되었습니다. 다른 Windows 버전과 ARM64는 미검증입니다.</li><li>안티치트나 보호된 프로세스는 테스트 서명 드라이버와 함께 실행을 거부할 수 있습니다(예: Secure Boot를 요구하는 게임).</li><li>바인딩은 새 연결에 적용됩니다. 규칙 전에 생성된 기존 UDP 흐름은 앱을 재시작해야 다시 쓰입니다.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="from-source">
+          <h2>소스에서 실행 및 빌드</h2>
+          <p>개발자는 Python 3.12 x64, PySide6 6.12, psutil, pywin32로 소스에서 NetPicker를 실행할 수 있습니다. 드라이버와 도우미는 Windows SDK/WDK와 Visual Studio Build Tools로 빌드하며 전체 단계는 저장소 문서에 있습니다.</p>
+          
+          <ul class="guide-list"><li>저장소 복제: <code>git clone https://github.com/1378059546/NetPicker-Windows-Per-App-Router.git</code></li><li><code>pip install -r requirements.txt</code>로 종속성을 설치하고 <code>python netpicker_main.py</code>로 앱을 시작하세요.</li><li><code>python netpicker_main.py --demo</code>로 WFP 드라이버를 건드리지 않고 인터페이스를 둘러보세요.</li><li>패키징과 드라이버 빌드 세부 사항은 README, <code>docs/wfp-poc0-build.md</code>, <code>packaging/NetPicker.spec</code>에 있습니다.</li></ul>
+          
+          
+        </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>NetPicker를 사용해 볼 준비가 되셨나요?</h2>
+          <p>테스트 번들을 다운로드하거나 GitHub에서 소스 코드를 둘러보세요.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases/download/v0.1.0-test/NetPicker-friend-test.zip" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg><span>Windows용 다운로드</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>소스 코드 보기</span></a>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/NetPicker-official-website/ko/" aria-label="NetPicker">
+        <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="" loading="lazy">
+        <span class="brand-name">NetPicker</span>
+      </a>
+      <p class="footer-blurb">Windows 10 및 11을 위한 커널 수준 앱별 분할 라우팅과 인터넷 차단.</p>
+      <p class="footer-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>테스트 서명 · v0.1.0-test</span></p>
+    </div>
+    <nav class="footer-col" aria-label="제품">
+      <h2>제품</h2>
+      <ul>
+          <li><a href="/NetPicker-official-website/ko/">개요</a></li>
+          <li><a href="/NetPicker-official-website/ko/download/">다운로드</a></li>
+          <li><a href="/NetPicker-official-website/ko/guide/">가이드</a></li>
+          <li><a href="/NetPicker-official-website/ko/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="리소스">
+      <h2>리소스</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases" target="_blank" rel="noopener">릴리스</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router#readme" target="_blank" rel="noopener">문서</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/issues" target="_blank" rel="noopener">이슈 트래커</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/docs/wfp-compat-matrix.md" target="_blank" rel="noopener">WFP 호환성 노트</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="프로젝트">
+      <h2>프로젝트</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener">소스 코드</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/LICENSE" target="_blank" rel="noopener">MIT 라이선스</a></li>
+          <li><a href="/NetPicker-official-website/ko/download/#verify">다운로드 확인</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>NetPicker는 MIT 라이선스의 오픈 소스 소프트웨어입니다. 현재 커널 드라이버는 테스트 서명되어 있으며 개인 테스트용입니다. 설치 전에 보안 노트를 확인하세요.</p>
+    <p class="footer-copy">© 2026 NetPicker 기여자.</p>
+  </div>
+</footer>
+  <script src="/NetPicker-official-website/assets/js/main.js" defer></script>
+</body>
+</html>

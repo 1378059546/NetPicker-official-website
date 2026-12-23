@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de NetPicker — Enrutado por aplicación y bloqueo de apps en Windows</title>
+  <meta name="description" content="Cómo usar NetPicker en Windows: vincula apps a un adaptador de red con WFP, bloquea Internet a una app, entiende los modos estricto y compatible, los archivos de datos y los límites conocidos.">
+  <meta name="keywords" content="guía NetPicker, tutorial enrutado por aplicación Windows, vincular aplicación a adaptador de red, bloquear Internet app Windows, guía alternativa ForceBindIP, enrutado dividido WFP">
+  <meta name="author" content="NetPicker contributors">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/">
+  <link rel="alternate" hreflang="en" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/guide/">
+  <link rel="alternate" hreflang="ja" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ja/guide/">
+  <link rel="alternate" hreflang="de" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/de/guide/">
+  <link rel="alternate" hreflang="fr" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/fr/guide/">
+  <link rel="alternate" hreflang="es" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/">
+  <link rel="alternate" hreflang="it" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/it/guide/">
+  <link rel="alternate" hreflang="ko" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/guide/">
+  <link rel="icon" href="/NetPicker-official-website/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/NetPicker-official-website/assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/NetPicker-official-website/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/NetPicker-official-website/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/NetPicker-official-website/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetPicker">
+  <meta property="og:title" content="Guía de NetPicker — Enrutado por aplicación y bloqueo de apps en Windows">
+  <meta property="og:description" content="Cómo usar NetPicker en Windows: vincula apps a un adaptador de red con WFP, bloquea Internet a una app, entiende los modos estricto y compatible, los archivos de datos y los límites conocidos.">
+  <meta property="og:url" content="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NetPicker — Enrutado por aplicación y bloqueo de Internet para Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guía de NetPicker — Enrutado por aplicación y bloqueo de apps en Windows">
+  <meta name="twitter:description" content="Cómo usar NetPicker en Windows: vincula apps a un adaptador de red con WFP, bloquea Internet a una app, entiende los modos estricto y compatible, los archivos de datos y los límites conocidos.">
+  <meta name="twitter:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/es.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/NetPicker-official-website/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Resumen","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/"},{"@type":"ListItem","position":2,"name":"Guía","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Enrutado por aplicación y bloqueo, paso a paso","description":"Cómo usar NetPicker en Windows: vincula apps a un adaptador de red con WFP, bloquea Internet a una app, entiende los modos estricto y compatible, los archivos de datos y los límites conocidos.","inLanguage":"es","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"publisher":{"@type":"Organization","name":"NetPicker contributors","url":"https://github.com/1378059546/NetPicker-Windows-Per-App-Router"},"mainEntityOfPage":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/guide/","about":{"@type":"SoftwareApplication","name":"NetPicker"}}</script>
+</head>
+<body class="page-guide">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/NetPicker-official-website/es/" aria-label="NetPicker">
+      <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">NetPicker</span>
+      <span class="brand-version">v0.1.0-test</span>
+    </a>
+    <nav class="main-nav" id="primary-nav" aria-label="Primary">
+      <div class="main-nav-links">
+        <a class="nav-link" href="/NetPicker-official-website/es/">Resumen</a>
+        <a class="nav-link" href="/NetPicker-official-website/es/download/">Descarga</a>
+        <a class="nav-link is-active" href="/NetPicker-official-website/es/guide/" aria-current="page">Guía</a>
+        <a class="nav-link" href="/NetPicker-official-website/es/faq/">Preguntas frecuentes</a>
+      </div>
+      <a class="nav-mobile-source" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>Repositorio de GitHub</span><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" data-lang-switch>
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="menu" aria-label="Idioma: Español" data-lang-toggle>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+          <span>ES</span>
+          <svg class="icon lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu" hidden data-lang-menu>
+          <a class="lang-option" href="/NetPicker-official-website/en/guide/" hreflang="en" lang="en" role="menuitem"><span class="lang-option-name">English</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/zh/guide/" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span class="lang-option-name">简体中文</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ja/guide/" hreflang="ja" lang="ja" role="menuitem"><span class="lang-option-name">日本語</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/de/guide/" hreflang="de" lang="de" role="menuitem"><span class="lang-option-name">Deutsch</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/fr/guide/" hreflang="fr" lang="fr" role="menuitem"><span class="lang-option-name">Français</span></a>
+          <a class="lang-option is-current" href="/NetPicker-official-website/es/guide/" hreflang="es" lang="es" role="menuitem" aria-current="true"><span class="lang-option-name">Español</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+          <a class="lang-option" href="/NetPicker-official-website/it/guide/" hreflang="it" lang="it" role="menuitem"><span class="lang-option-name">Italiano</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ko/guide/" hreflang="ko" lang="ko" role="menuitem"><span class="lang-option-name">한국어</span></a>
+        </div>
+      </div>
+      <a class="icon-btn header-github" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener" aria-label="Repositorio de GitHub" title="Repositorio de GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg></a>
+      <a class="btn btn-primary btn-sm header-cta" href="/NetPicker-official-website/es/download/">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>Descargar</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" data-nav-toggle>
+        <span class="nav-toggle-open"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle-close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main id="main" tabindex="-1">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Guía</p>
+        <h1>Enrutado por aplicación y bloqueo, paso a paso</h1>
+        <p class="lead">Desde el primer inicio hasta el comportamiento avanzado: cómo enruta el tráfico NetPicker, cómo actúan las reglas, dónde se guardan los datos y qué esperar de la compilación de prueba.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container guide-layout">
+        <aside class="guide-toc">
+          <nav aria-label="En esta página">
+            <p class="toc-title">En esta página</p>
+            <ol>
+            <li><a href="#how-it-works">Cómo funciona NetPicker</a></li>
+            <li><a href="#split-routing">Enrutado dividido: vincula apps a un adaptador</a></li>
+            <li><a href="#app-blocking">Bloquear el Internet de una app</a></li>
+            <li><a href="#monitoring">Monitorización de tráfico y totales acumulados</a></li>
+            <li><a href="#tray-and-autostart">Bandeja, inicio automático e idioma</a></li>
+            <li><a href="#data-files">Archivos de datos y copias de seguridad</a></li>
+            <li><a href="#limitations">Límites conocidos y compatibilidad</a></li>
+            <li><a href="#from-source">Ejecutar y compilar desde el código fuente</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <article class="guide-article">
+        <section class="guide-section reveal" id="how-it-works">
+          <h2>Cómo funciona NetPicker</h2>
+          <p>NetPicker tiene dos partes: una interfaz de escritorio Qt Quick y un controlador de kernel de Windows Filtering Platform (WFP) con un pequeño servicio auxiliar. Cuando añades una app a un adaptador de destino o a la lista de bloqueo, las reglas se combinan, se envían al controlador y surten efecto de inmediato.</p>
+          <p>El enrutado dividido usa callouts de redirección de WFP en <code>ALE_BIND_REDIRECT</code> y <code>ALE_CONNECT_REDIRECT</code>, además de una guarda <code>ALE_AUTH_CONNECT</code>. Los flujos UDP y TCP se vinculan a la dirección del adaptador de destino, y las apps bloqueadas se detienen antes de crear ninguna conexión. No interviene ningún servidor proxy, túnel de loopback ni controlador de captura de paquetes.</p>
+          
+          <ul class="guide-list"><li>¿Adaptador de destino inaccesible, deshabilitado o sin la dirección IPv4/IPv6 necesaria? Las apps vinculadas se bloquean en lugar de salir por la ruta predeterminada.</li><li>Un watchdog comprueba la disponibilidad del adaptador cada 0,18 segundos aproximadamente y sigue un cambio de dirección IP. Los sockets antiguos en la dirección anterior siguen bloqueados hasta que la app se reconecta.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="split-routing">
+          <h2>Enrutado dividido: vincula apps a un adaptador</h2>
+          <p>Usa el enrutado dividido cuando una app deba salir por un enlace concreto mientras el resto del sistema mantiene su ruta predeterminada; por ejemplo, un juego por USB tethering mientras el navegador sigue en Wi-Fi.</p>
+          <ol class="guide-steps"><li><h3>Selecciona el adaptador de destino</h3><p>En la parte superior de la página «Enrutado por aplicación», elige el adaptador (Wi-Fi, Ethernet, USB tethering y otros). La tarjeta muestra su dirección, velocidad en directo, curva de 60 segundos y tráfico acumulado.</p></li><li><h3>Añade una aplicación</h3><p>Arrastra un <code>.exe</code> o un <code>.lnk</code> a la tarjeta de apps vinculadas o usa el botón de añadir. El selector lista apps instaladas y en ejecución con búsqueda y filtros Todas / En ejecución / Instaladas; Examinar abre el diálogo nativo de Windows. Los accesos directos se resuelven al ejecutable real.</p></li><li><h3>Revisa los procesos relacionados</h3><p>NetPicker escanea la carpeta de instalación del producto (hasta uno o dos niveles por encima si hace falta) y añade ejecutables relacionados como actualizadores y asistentes, hasta ocho en total. Las filas se pliegan en una etiqueta «N relacionados»: haz clic para expandir o actúa sobre una sola fila relacionada.</p></li><li><h3>Elige el modo estricto o compatible</h3><p>El modo estricto (predeterminado) reescribe los enlaces comodín y explícitos de unidifusión, necesario para apps UDP como juegos y mensajerías. El compatible solo reescribe los enlaces comodín; los enlaces explícitos que no son al destino se aplican en fail-closed en vez de volver atrás.</p></li><li><h3>Reinicia las apps tras cambiar reglas</h3><p>Las reglas nuevas se activan de inmediato, pero los sockets creados antes del cambio necesitan un reinicio completo de la app. Mientras tanto, el modo estricto bloquea las direcciones de origen antiguas en lugar de filtrarlas por el adaptador predeterminado.</p></li></ol>
+          
+          
+          <p class="guide-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><span>La lista de apps vinculadas solo muestra las asociadas al adaptador seleccionado ahora. Las apps vinculadas a otros adaptadores se ocultan con un contador en el subtítulo de la tarjeta; cambiar de adaptador no mueve los enlaces existentes.</span></p>
+        </section>
+        <section class="guide-section reveal" id="app-blocking">
+          <h2>Bloquear el Internet de una app</h2>
+          <p>La página «Bloqueo de apps» corta por completo la red a una aplicación; resulta útil para juegos que distraen, lanzadores, herramientas con mucha telemetría o para probar cómo se comporta una app sin conexión.</p>
+          
+          <ul class="guide-list"><li>Mueve una app de la lista local a la lista de bloqueo, o añade cualquier <code>.exe</code> o <code>.lnk</code> examinando manualmente o arrastrando y soltando.</li><li>Cada app bloqueada se convierte en una regla estricta sin destino. Los flujos TCP/UDP existentes se abortan con <code>FwpsFlowAbort0</code> y las conexiones nuevas se rechazan en <code>ALE_AUTH_CONNECT</code>.</li><li>Los procesos relacionados se agrupan automáticamente y se muestran como etiqueta «N relacionados»; arrastra la app principal de vuelta para restaurar el grupo entero, o restaura una sola fila relacionada.</li><li>Los componentes compartidos como <code>winget.exe</code> o <code>WindowsPackageManagerServer.exe</code> pueden afectar a otras apps que los usan: expande el grupo y restaura solo esa fila si hace falta.</li><li>Si una misma app está enrutada y bloqueada a la vez, gana el bloqueo. Al desbloquearla, la regla de enrutado existente vuelve a estar activa.</li><li>La lista se guarda en <code>blocked_apps.json</code> y se restaura la próxima vez que se ejecuta NetPicker.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="monitoring">
+          <h2>Monitorización de tráfico y totales acumulados</h2>
+          <p>La tarjeta del adaptador muestra velocidades de subida y bajada en directo, una gráfica de 60 segundos y los bytes acumulados desde que empezó el seguimiento. Los totales se conservan entre reinicios en <code>traffic_stats.json</code> y pueden restablecerse desde la tarjeta sin afectar a las reglas ni a las velocidades en directo.</p>
+          
+          <ul class="guide-list"><li>La velocidad por app usa TCP ESTATS con permisos de administrador y cubre solo conexiones TCP IPv4. Las conexiones solo UDP, solo IPv6 o inactivas pueden mostrar 0 B/s aunque el enrutado funcione.</li><li>La velocidad del adaptador y los totales provienen de los contadores de interfaz del sistema.</li><li>La tarjeta de conexiones activas lista los sockets de las apps vinculadas con dirección local, dirección remota y estado.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="tray-and-autostart">
+          <h2>Bandeja, inicio automático e idioma</h2>
+          <p>De forma predeterminada, cerrar la ventana de NetPicker la minimiza a la bandeja del sistema para que las reglas sigan activas. Haz clic izquierdo o doble clic en el icono de la bandeja para reabrir la ventana; con el clic derecho puedes Mostrar ventana o Salir y liberar las reglas. Si la opción de minimizar está desactivada, al cerrar pide confirmación y sale.</p>
+          
+          <ul class="guide-list"><li>Salir borra las reglas activas del kernel pero conserva <code>rules.json</code>, <code>blocked_apps.json</code> y <code>settings.json</code>, que se restauran en el siguiente inicio.</li><li>Activar «Iniciar con Windows» crea la tarea de inicio de sesión con privilegios <code>NetPickerAutostart</code>, que inicia NetPicker minimizado en la bandeja.</li><li>El idioma de la interfaz se cambia al instante entre chino simplificado, inglés y japonés en Ajustes y se guarda en <code>settings.json</code>.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="data-files">
+          <h2>Archivos de datos y copias de seguridad</h2>
+          <p>NetPicker guarda su configuración en <code>C:\ProgramData\NetPicker</code>. Copia los archivos JSON para respaldar o migrar tus reglas; el controlador mantiene por su cuenta un bloque de reglas persistente en <code>HKLM\SOFTWARE\NetPicker\RuleSetV1</code>.</p>
+          
+          
+          <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Ruta</th><th scope="col">Función</th></tr></thead><tbody><tr><th scope="row"><code>C:\ProgramData\NetPicker\rules.json</code></th><td>Reglas de enrutado dividido, direcciones de adaptadores de destino, modos y grupos relacionados</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\blocked_apps.json</code></th><td>Apps bloqueadas y grupos de procesos relacionados</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\settings.json</code></th><td>Preferencias de bandeja, inicio automático e idioma de la interfaz</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\traffic_stats.json</code></th><td>Bytes acumulados de subida y bajada por adaptador</td></tr><tr><th scope="row"><code>C:\ProgramData\NetPicker\icons\</code></th><td>Caché de iconos de aplicaciones extraídos</td></tr></tbody></table></div>
+          
+        </section>
+        <section class="guide-section reveal" id="limitations">
+          <h2>Límites conocidos y compatibilidad</h2>
+          <p>NetPicker es un avance técnico. Lee estos límites antes de confiar en él para trabajo importante.</p>
+          
+          <ul class="guide-list"><li>Controlador firmado en prueba: Secure Boot debe estar desactivado y el modo de prueba de Windows activado. No es adecuado para equipos sensibles, compartidos o gestionados por la empresa.</li><li>Presupuesto de reglas compartido: el enrutado dividido y las apps bloqueadas comparten hasta 512 reglas de kernel; los procesos relacionados también cuentan. Cuando se agota el espacio, se conserva la app principal y se muestra un aviso.</li><li>La coincidencia de identidad de paquetes UWP / AppContainer aún no está implementada; las apps UWP pueden no ser enrutables ni bloqueables.</li><li>La velocidad por app se limita a TCP ESTATS IPv4; las tasas por app de UDP e IPv6 pueden mostrar 0 B/s.</li><li>Verificado solo en Windows 10 22H2 y Windows 11 x64. Otras versiones de Windows y ARM64 no se han probado.</li><li>Los anticheat o procesos protegidos pueden negarse a ejecutarse junto a un controlador firmado en prueba (por ejemplo, juegos que exigen Secure Boot).</li><li>La vinculación se aplica a las conexiones nuevas; los flujos UDP creados antes de la regla necesitan reiniciar la app para reescribirse.</li></ul>
+          
+          
+        </section>
+        <section class="guide-section reveal" id="from-source">
+          <h2>Ejecutar y compilar desde el código fuente</h2>
+          <p>Los desarrolladores pueden ejecutar NetPicker desde el código fuente con Python 3.12 x64, PySide6 6.12, psutil y pywin32. El controlador y el servicio auxiliar se compilan con Windows SDK/WDK y Visual Studio Build Tools; los pasos completos están en la documentación del repositorio.</p>
+          
+          <ul class="guide-list"><li>Clona el repositorio: <code>git clone https://github.com/1378059546/NetPicker-Windows-Per-App-Router.git</code></li><li>Instala las dependencias con <code>pip install -r requirements.txt</code> e inicia la app con <code>python netpicker_main.py</code>.</li><li>Usa <code>python netpicker_main.py --demo</code> para explorar la interfaz sin tocar el controlador WFP.</li><li>Los detalles de empaquetado y compilación del controlador están en el README, <code>docs/wfp-poc0-build.md</code> y <code>packaging/NetPicker.spec</code>.</li></ul>
+          
+          
+        </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>¿Listo para probar NetPicker?</h2>
+          <p>Descarga el paquete de prueba o explora el código fuente en GitHub.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases/download/v0.1.0-test/NetPicker-friend-test.zip" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg><span>Descargar para Windows</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>Ver código fuente</span></a>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/NetPicker-official-website/es/" aria-label="NetPicker">
+        <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="" loading="lazy">
+        <span class="brand-name">NetPicker</span>
+      </a>
+      <p class="footer-blurb">Enrutado dividido por aplicación y bloqueo de Internet a nivel de kernel para Windows 10 y 11.</p>
+      <p class="footer-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Firmado en prueba · v0.1.0-test</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Producto">
+      <h2>Producto</h2>
+      <ul>
+          <li><a href="/NetPicker-official-website/es/">Resumen</a></li>
+          <li><a href="/NetPicker-official-website/es/download/">Descarga</a></li>
+          <li><a href="/NetPicker-official-website/es/guide/">Guía</a></li>
+          <li><a href="/NetPicker-official-website/es/faq/">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Recursos">
+      <h2>Recursos</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases" target="_blank" rel="noopener">Versiones</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router#readme" target="_blank" rel="noopener">Documentación</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/issues" target="_blank" rel="noopener">Seguimiento de errores</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/docs/wfp-compat-matrix.md" target="_blank" rel="noopener">Notas de compatibilidad WFP</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Proyecto">
+      <h2>Proyecto</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener">Código fuente</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
+          <li><a href="/NetPicker-official-website/es/download/#verify">Verifica la descarga</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>NetPicker es software de código abierto bajo la licencia MIT. El controlador de kernel actual está firmado en modo de prueba y está destinado solo a pruebas personales; lee las notas de seguridad antes de instalarlo.</p>
+    <p class="footer-copy">© 2026 Colaboradores de NetPicker.</p>
+  </div>
+</footer>
+  <script src="/NetPicker-official-website/assets/js/main.js" defer></script>
+</body>
+</html>

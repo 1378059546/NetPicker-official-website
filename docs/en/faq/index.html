@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPicker FAQ — Test-Signed Driver, Security, Installation &amp; Limits</title>
+  <meta name="description" content="Answers about NetPicker: why it needs Secure Boot off and Test Mode, safety, uninstall, supported Windows versions and apps, rule limits, data files and troubleshooting.">
+  <meta name="keywords" content="NetPicker FAQ, NetPicker Secure Boot, test signed driver, per-app routing Windows help, ForceBindIP alternative FAQ, NetPicker uninstall">
+  <meta name="author" content="NetPicker contributors">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/faq/">
+  <link rel="alternate" hreflang="en" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/faq/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/zh/faq/">
+  <link rel="alternate" hreflang="ja" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ja/faq/">
+  <link rel="alternate" hreflang="de" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/de/faq/">
+  <link rel="alternate" hreflang="fr" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/fr/faq/">
+  <link rel="alternate" hreflang="es" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/es/faq/">
+  <link rel="alternate" hreflang="it" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/it/faq/">
+  <link rel="alternate" hreflang="ko" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/ko/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/faq/">
+  <link rel="icon" href="/NetPicker-official-website/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/NetPicker-official-website/assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/NetPicker-official-website/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/NetPicker-official-website/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/NetPicker-official-website/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetPicker">
+  <meta property="og:title" content="NetPicker FAQ — Test-Signed Driver, Security, Installation &amp; Limits">
+  <meta property="og:description" content="Answers about NetPicker: why it needs Secure Boot off and Test Mode, safety, uninstall, supported Windows versions and apps, rule limits, data files and troubleshooting.">
+  <meta property="og:url" content="https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/faq/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NetPicker — Per-App Split Routing &amp; Internet Blocker for Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetPicker FAQ — Test-Signed Driver, Security, Installation &amp; Limits">
+  <meta name="twitter:description" content="Answers about NetPicker: why it needs Secure Boot off and Test Mode, safety, uninstall, supported Windows versions and apps, rule limits, data files and troubleshooting.">
+  <meta name="twitter:image" content="https://1378059546.github.io/NetPicker-official-website/assets/img/og/en.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/NetPicker-official-website/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://1378059546.github.io/NetPicker-official-website/NetPicker-official-website/en/faq/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What exactly does NetPicker do?","acceptedAnswer":{"@type":"Answer","text":"NetPicker binds chosen Windows applications to a specific network adapter with a WFP kernel driver, or blocks their internet access completely. Other applications keep using Windows’ normal routing."}},{"@type":"Question","name":"Is NetPicker free and open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. NetPicker is released under the MIT License. Source code, design notes and releases are on GitHub at 1378059546/NetPicker-Windows-Per-App-Router."}},{"@type":"Question","name":"Why does it need Secure Boot off and Windows Test Mode?","acceptedAnswer":{"@type":"Answer","text":"The kernel driver is signed with a local test certificate rather than a Microsoft-trusted signature. Windows only loads test-signed drivers when Secure Boot is disabled and Test Mode (testsigning) is enabled. A production release would need an EV code-signing certificate and Microsoft attestation/WHQL signing; the “Test Mode” desktop watermark is a normal side effect."}},{"@type":"Question","name":"Is it safe to install on my main PC?","acceptedAnswer":{"@type":"Answer","text":"Only if you understand the trade-off: disabling Secure Boot and enabling Test Mode lowers the boot-time security baseline, and the proof-of-concept driver’s I/O control permissions are still relatively permissive. Install it on a machine you own and trust — not on shared, company-managed or sensitive systems. If BitLocker is enabled, back up the recovery key or suspend protection before changing boot settings."}},{"@type":"Question","name":"How do I uninstall NetPicker and restore my system?","acceptedAnswer":{"@type":"Answer","text":"Run 2-卸载恢复.cmd from the NetPicker folder and restart when prompted. The script stops the app, removes the driver and helper services, deletes the test certificate and turns Test Mode off. You can then re-enable Secure Boot in BIOS. Rule files under C:\\ProgramData\\NetPicker are preserved; delete that folder manually for a clean removal."}},{"@type":"Question","name":"Which Windows versions and apps are supported?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 22H2 and Windows 11, 64-bit, with administrator rights — the configurations verified so far. Other Windows versions and ARM64 are untested. Classic Win32 apps started from an .exe can be added (games, browsers, messengers, launchers, updaters), and .lnk shortcuts resolve to their target executable. UWP / AppContainer apps, protected processes and anti-cheat that rejects test-signed drivers may not work."}},{"@type":"Question","name":"Why does an app still use the old route after I change the adapter or mode?","acceptedAnswer":{"@type":"Answer","text":"Windows picks the outgoing interface when a socket connects. Rules changed afterwards apply to new connections, so fully quit and restart the app. Until it restarts, the kernel guard blocks sockets on the old source address instead of letting them fall back to the default adapter."}},{"@type":"Question","name":"What happens when the target adapter disconnects or changes IP address?","acceptedAnswer":{"@type":"Answer","text":"Bound apps are blocked fail-closed — they never fall back to the default adapter. A watchdog running roughly every 0.18 seconds tracks adapter state and follows a new primary IP, restoring traffic once the adapter is reachable again. Restart the app to move existing connections to the new IP."}},{"@type":"Question","name":"What does related-process grouping do?","acceptedAnswer":{"@type":"Answer","text":"When you add an app, NetPicker scans its install directory (and up to two parent levels if needed) for helper executables such as updaters or package-manager components, up to eight. They join as a group so a launcher and its helpers share one route or block. You can expand the group and remove or restore a single related process. Shared components such as winget.exe can affect other apps that use them."}},{"@type":"Question","name":"Why does an app show 0 B/s while it is clearly online?","acceptedAnswer":{"@type":"Answer","text":"Per-app speed readings rely on Windows TCP ESTATS and cover IPv4 TCP connections only. Pure UDP, IPv6-only, idle or not-yet-connected apps can show 0 B/s even though routing is active. The adapter-level graph and totals always reflect overall interface traffic."}},{"@type":"Question","name":"How many rules can I create, and where is my data stored?","acceptedAnswer":{"@type":"Answer","text":"Split routing and blocked apps share a limit of 512 kernel rules, and each related process consumes a slot. Rules, blocked apps, settings and traffic totals live as JSON files in C:\\ProgramData\\NetPicker. NetPicker has no cloud account and sends no telemetry."}},{"@type":"Question","name":"Do I need Python or any runtime?","acceptedAnswer":{"@type":"Answer","text":"No. The downloadable bundle contains a self-contained NetPicker.exe plus the driver, helper service and install scripts. Python and PySide6 are only needed if you want to run or build from source."}},{"@type":"Question","name":"Antivirus or SmartScreen warned me — is that expected?","acceptedAnswer":{"@type":"Answer","text":"Test-signed kernel drivers and single-file packaged apps often trigger reputation warnings. Verify the zip against the published SHA-256, and download only from the official GitHub repository. Add the extracted folder to your antivirus trust list; do not disable real-time protection system-wide."}},{"@type":"Question","name":"Does installing NetPicker break other apps or my VPN?","acceptedAnswer":{"@type":"Answer","text":"Unbound apps are not affected by routing rules. Blocking an app can also affect processes in its related group, and a VPN or proxy that changes routing may interact with adapter selection. Quit NetPicker from the tray at any time to release all rules."}}]}</script>
+</head>
+<body class="page-faq">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/NetPicker-official-website/en/" aria-label="NetPicker">
+      <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">NetPicker</span>
+      <span class="brand-version">v0.1.0-test</span>
+    </a>
+    <nav class="main-nav" id="primary-nav" aria-label="Primary">
+      <div class="main-nav-links">
+        <a class="nav-link" href="/NetPicker-official-website/en/">Overview</a>
+        <a class="nav-link" href="/NetPicker-official-website/en/download/">Download</a>
+        <a class="nav-link" href="/NetPicker-official-website/en/guide/">Guide</a>
+        <a class="nav-link is-active" href="/NetPicker-official-website/en/faq/" aria-current="page">FAQ</a>
+      </div>
+      <a class="nav-mobile-source" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>GitHub repository</span><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" data-lang-switch>
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="menu" aria-label="Language: English" data-lang-toggle>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+          <span>EN</span>
+          <svg class="icon lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu" hidden data-lang-menu>
+          <a class="lang-option is-current" href="/NetPicker-official-website/en/faq/" hreflang="en" lang="en" role="menuitem" aria-current="true"><span class="lang-option-name">English</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+          <a class="lang-option" href="/NetPicker-official-website/zh/faq/" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span class="lang-option-name">简体中文</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ja/faq/" hreflang="ja" lang="ja" role="menuitem"><span class="lang-option-name">日本語</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/de/faq/" hreflang="de" lang="de" role="menuitem"><span class="lang-option-name">Deutsch</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/fr/faq/" hreflang="fr" lang="fr" role="menuitem"><span class="lang-option-name">Français</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/es/faq/" hreflang="es" lang="es" role="menuitem"><span class="lang-option-name">Español</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/it/faq/" hreflang="it" lang="it" role="menuitem"><span class="lang-option-name">Italiano</span></a>
+          <a class="lang-option" href="/NetPicker-official-website/ko/faq/" hreflang="ko" lang="ko" role="menuitem"><span class="lang-option-name">한국어</span></a>
+        </div>
+      </div>
+      <a class="icon-btn header-github" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg></a>
+      <a class="btn btn-primary btn-sm header-cta" href="/NetPicker-official-website/en/download/">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>Download</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" data-nav-toggle>
+        <span class="nav-toggle-open"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle-close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main id="main" tabindex="-1">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">FAQ</p>
+        <h1>Frequently asked questions</h1>
+        <p class="lead">Straight answers about the test-signed driver, installation, routing behaviour, limitations and troubleshooting.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container narrow">
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>
+              <span class="faq-q">What exactly does NetPicker do?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>NetPicker binds chosen Windows applications to a specific network adapter with a WFP kernel driver, or blocks their internet access completely. Other applications keep using Windows’ normal routing.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Is NetPicker free and open source?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. NetPicker is released under the MIT License. Source code, design notes and releases are on GitHub at 1378059546/NetPicker-Windows-Per-App-Router.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal" id="safety">
+            <summary>
+              <span class="faq-q">Why does it need Secure Boot off and Windows Test Mode?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The kernel driver is signed with a local test certificate rather than a Microsoft-trusted signature. Windows only loads test-signed drivers when Secure Boot is disabled and Test Mode (testsigning) is enabled. A production release would need an EV code-signing certificate and Microsoft attestation/WHQL signing; the “Test Mode” desktop watermark is a normal side effect.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Is it safe to install on my main PC?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Only if you understand the trade-off: disabling Secure Boot and enabling Test Mode lowers the boot-time security baseline, and the proof-of-concept driver’s I/O control permissions are still relatively permissive. Install it on a machine you own and trust — not on shared, company-managed or sensitive systems. If BitLocker is enabled, back up the recovery key or suspend protection before changing boot settings.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">How do I uninstall NetPicker and restore my system?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Run <code>2-卸载恢复.cmd</code> from the NetPicker folder and restart when prompted. The script stops the app, removes the driver and helper services, deletes the test certificate and turns Test Mode off. You can then re-enable Secure Boot in BIOS. Rule files under <code>C:\ProgramData\NetPicker</code> are preserved; delete that folder manually for a clean removal.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Which Windows versions and apps are supported?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Windows 10 22H2 and Windows 11, 64-bit, with administrator rights — the configurations verified so far. Other Windows versions and ARM64 are untested. Classic Win32 apps started from an .exe can be added (games, browsers, messengers, launchers, updaters), and .lnk shortcuts resolve to their target executable. UWP / AppContainer apps, protected processes and anti-cheat that rejects test-signed drivers may not work.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Why does an app still use the old route after I change the adapter or mode?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Windows picks the outgoing interface when a socket connects. Rules changed afterwards apply to new connections, so fully quit and restart the app. Until it restarts, the kernel guard blocks sockets on the old source address instead of letting them fall back to the default adapter.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">What happens when the target adapter disconnects or changes IP address?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Bound apps are blocked fail-closed — they never fall back to the default adapter. A watchdog running roughly every 0.18 seconds tracks adapter state and follows a new primary IP, restoring traffic once the adapter is reachable again. Restart the app to move existing connections to the new IP.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">What does related-process grouping do?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>When you add an app, NetPicker scans its install directory (and up to two parent levels if needed) for helper executables such as updaters or package-manager components, up to eight. They join as a group so a launcher and its helpers share one route or block. You can expand the group and remove or restore a single related process. Shared components such as winget.exe can affect other apps that use them.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Why does an app show 0 B/s while it is clearly online?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Per-app speed readings rely on Windows TCP ESTATS and cover IPv4 TCP connections only. Pure UDP, IPv6-only, idle or not-yet-connected apps can show 0 B/s even though routing is active. The adapter-level graph and totals always reflect overall interface traffic.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">How many rules can I create, and where is my data stored?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Split routing and blocked apps share a limit of 512 kernel rules, and each related process consumes a slot. Rules, blocked apps, settings and traffic totals live as JSON files in <code>C:\ProgramData\NetPicker</code>. NetPicker has no cloud account and sends no telemetry.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Do I need Python or any runtime?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. The downloadable bundle contains a self-contained NetPicker.exe plus the driver, helper service and install scripts. Python and PySide6 are only needed if you want to run or build from source.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Antivirus or SmartScreen warned me — is that expected?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Test-signed kernel drivers and single-file packaged apps often trigger reputation warnings. Verify the zip against the published SHA-256, and download only from the official GitHub repository. Add the extracted folder to your antivirus trust list; do not disable real-time protection system-wide.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span class="faq-q">Does installing NetPicker break other apps or my VPN?</span>
+              <span class="faq-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Unbound apps are not affected by routing rules. Blocking an app can also affect processes in its related group, and a VPN or proxy that changes routing may interact with adapter selection. Quit NetPicker from the tray at any time to release all rules.</p>
+            </div>
+          </details>
+        </div>
+        <div class="more-card reveal">
+          <div>
+            <h2>Still stuck or found a bug?</h2>
+            <p>Search existing reports or open a new issue with your Windows version, NetPicker version and details from <code>%TEMP%\netpicker-qml.log</code>.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/issues" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg><span>Open an issue on GitHub</span><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/NetPicker-official-website/en/" aria-label="NetPicker">
+        <img class="brand-mark" src="/NetPicker-official-website/assets/img/logo.svg" width="34" height="34" alt="" loading="lazy">
+        <span class="brand-name">NetPicker</span>
+      </a>
+      <p class="footer-blurb">Kernel-level per-app split routing and internet blocking for Windows 10 and 11.</p>
+      <p class="footer-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Test-signed · v0.1.0-test</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+          <li><a href="/NetPicker-official-website/en/">Overview</a></li>
+          <li><a href="/NetPicker-official-website/en/download/">Download</a></li>
+          <li><a href="/NetPicker-official-website/en/guide/">Guide</a></li>
+          <li><a href="/NetPicker-official-website/en/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Resources">
+      <h2>Resources</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router#readme" target="_blank" rel="noopener">Documentation</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/issues" target="_blank" rel="noopener">Issue tracker</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/docs/wfp-compat-matrix.md" target="_blank" rel="noopener">WFP compatibility notes</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h2>Project</h2>
+      <ul>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="https://github.com/1378059546/NetPicker-Windows-Per-App-Router/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+          <li><a href="/NetPicker-official-website/en/download/#verify">Verify the download</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>NetPicker is open-source software under the MIT License. The current kernel driver is test-signed and intended for personal testing only; review the security notes before installing.</p>
+    <p class="footer-copy">© 2026 NetPicker contributors.</p>
+  </div>
+</footer>
+  <script src="/NetPicker-official-website/assets/js/main.js" defer></script>
+</body>
+</html>
