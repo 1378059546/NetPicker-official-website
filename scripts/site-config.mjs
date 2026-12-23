@@ -43,14 +43,18 @@ export const COMPAT_URL = `${REPO_URL}/blob/main/docs/wfp-compat-matrix.md`;
 export const SHA256 = 'FD6317EF98FA7628FAE9ED93C2CAAAC68190AFF91407A77091F2B13A9E854C70';
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-export function relUrl(langCode, pageKey) {
+export function relPath(langCode, pageKey) {
   const page = PAGES.find((p) => p.key === pageKey);
   if (!page) throw new Error(`Unknown page: ${pageKey}`);
-  return `${BASE_PATH}/${langCode}/${page.slug ? `${page.slug}/` : ''}`;
+  return `/${langCode}/${page.slug ? `${page.slug}/` : ''}`;
+}
+
+export function relUrl(langCode, pageKey) {
+  return `${BASE_PATH}${relPath(langCode, pageKey)}`;
 }
 
 export function absUrl(langCode, pageKey) {
-  return `${SITE_URL}${relUrl(langCode, pageKey)}`;
+  return `${SITE_URL}${relPath(langCode, pageKey)}`;
 }
 
 export function assetUrl(pathname) {
