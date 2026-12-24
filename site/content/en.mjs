@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: 'Strict, compatible and tray-ready',
-          desc: 'Switch strict or compatible mode per rule, close to the system tray, start at logon, and run the interface in Simplified Chinese, English or Japanese.',
+          desc: 'Switch strict or compatible mode per rule, close to the system tray, start at logon, and run the interface in Simplified Chinese, English, Japanese, German, French, Spanish, Italian or Korean.',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        'Screenshots show the interface in English, Simplified Chinese or Japanese where available. The application UI ships in those three languages.',
+        'Screenshots show the interface in English, Simplified Chinese or Japanese where available; the application UI supports eight languages: Simplified Chinese, English, Japanese, German, French, Spanish, Italian and Korean.',
     },
     compare: {
       eyebrow: 'Comparison',
@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: 'Version', v: 'v0.1.0-test' },
-        { k: 'File size', v: '181,618,847 bytes (173 MiB)' },
+        { k: 'File size', v: '181,726,909 bytes (173 MiB)' },
         { k: 'Platform', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: 'License', v: 'MIT' },
         { k: 'Released', v: '21 Dec 2026' },
-        { k: 'Source commit', v: '9f7f6af' },
+        { k: 'Source commit', v: 'e277870' },
       ],
       checksumLink: 'SHA256SUMS.txt on GitHub',
       sourceLink: 'Browse the source on GitHub',
@@ -254,7 +254,7 @@ export default {
       title: 'Verify the download',
       text: 'Compare the SHA-256 hash of the downloaded zip with the value below or with the release SHA256SUMS.txt. Run this in PowerShell:',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: 'Before you install',
@@ -409,7 +409,7 @@ export default {
         bullets: [
           'Exit clears the active kernel rules but keeps {{rules.json}}, {{blocked_apps.json}} and {{settings.json}}, so the next launch restores them.',
           'Enable Start with Windows to create the elevated logon task {{NetPickerAutostart}}, which launches NetPicker minimized to the tray.',
-          'The interface language can be switched instantly between Simplified Chinese, English and Japanese under Settings and is stored in {{settings.json}}.',
+          'The interface language can be switched instantly among Simplified Chinese, English, Japanese, German, French, Spanish, Italian and Korean under Settings and is stored in {{settings.json}}.',
         ],
       },
       {

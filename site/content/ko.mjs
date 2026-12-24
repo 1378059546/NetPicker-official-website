@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: '엄격, 호환, 그리고 트레이 지원',
-          desc: '규칙마다 엄격 또는 호환 모드로 전환하고, 시스템 트레이로 닫고, Windows 시작 시 실행하며, 인터페이스를 중국어 간체, 영어, 일본어로 사용하세요.',
+          desc: '규칙마다 엄격 또는 호환 모드로 전환하고, 시스템 트레이로 닫고, Windows 시작 시 실행하며, 인터페이스를 중국어 간체, 영어, 일본어, 독일어, 프랑스어, 스페인어, 이탈리아어 또는 한국어로 사용하세요.',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        '스크린샷은 제공되는 범위에서 영어, 중국어 간체, 일본어 인터페이스를 보여줍니다. 앱 UI는 이 세 언어로 제공됩니다.',
+        '스크린샷은 제공되는 범위에서 영어, 중국어 간체, 일본어 인터페이스를 보여줍니다. 앱 UI는 중국어 간체, 영어, 일본어, 독일어, 프랑스어, 스페인어, 이탈리아어, 한국어의 8개 언어를 지원합니다.',
     },
     compare: {
       eyebrow: '비교',
@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: '버전', v: 'v0.1.0-test' },
-        { k: '파일 크기', v: '181,618,847바이트 (173 MiB)' },
+        { k: '파일 크기', v: '181,726,909바이트 (173 MiB)' },
         { k: '플랫폼', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: '라이선스', v: 'MIT' },
         { k: '출시일', v: '2026년 12월 21일' },
-        { k: '소스 커밋', v: '9f7f6af' },
+        { k: '소스 커밋', v: 'e277870' },
       ],
       checksumLink: 'GitHub의 SHA256SUMS.txt',
       sourceLink: 'GitHub에서 소스 둘러보기',
@@ -254,7 +254,7 @@ export default {
       title: '다운로드 확인',
       text: '다운로드한 zip의 SHA-256 해시를 아래 값 또는 릴리스의 SHA256SUMS.txt와 비교하세요. PowerShell에서 실행:',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: '설치 전에',
@@ -409,7 +409,7 @@ export default {
         bullets: [
           '종료하면 활성 커널 규칙이 지워지지만 {{rules.json}}, {{blocked_apps.json}}, {{settings.json}}은 유지되어 다음 실행 시 복원됩니다.',
           'Windows 시작 시 실행을 켜면 관리자 권한 로그온 작업 {{NetPickerAutostart}}이 생성되어 NetPicker가 트레이로 최소화된 상태로 시작됩니다.',
-          '인터페이스 언어는 설정에서 중국어 간체, 영어, 일본어 사이를 즉시 전환할 수 있으며 {{settings.json}}에 저장됩니다.',
+          '인터페이스 언어는 설정에서 중국어 간체, 영어, 일본어, 독일어, 프랑스어, 스페인어, 이탈리아어, 한국어 사이를 즉시 전환할 수 있으며 {{settings.json}}에 저장됩니다.',
         ],
       },
       {

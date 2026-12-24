@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: 'Rigoroso, compatibile e pronto per la tray',
-          desc: 'Passa tra modalità rigorosa e compatibile per ogni regola, chiudi nella tray di sistema, avvia con Windows e usa l’interfaccia in cinese semplificato, inglese o giapponese.',
+          desc: 'Passa tra modalità rigorosa e compatibile per ogni regola, chiudi nella tray di sistema, avvia con Windows e usa l’interfaccia in cinese semplificato, inglese, giapponese, tedesco, francese, spagnolo, italiano o coreano.',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        'Gli screenshot mostrano l’interfaccia in inglese, cinese semplificato o giapponese, dove disponibile. L’app è offerta in queste tre lingue.',
+        'Gli screenshot mostrano l’interfaccia in inglese, cinese semplificato o giapponese, dove disponibile. L’interfaccia dell’app supporta otto lingue: cinese semplificato, inglese, giapponese, tedesco, francese, spagnolo, italiano e coreano.',
     },
     compare: {
       eyebrow: 'Confronto',
@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: 'Versione', v: 'v0.1.0-test' },
-        { k: 'Dimensione file', v: '181.618.847 byte (173 MiB)' },
+        { k: 'Dimensione file', v: '181.726.909 byte (173 MiB)' },
         { k: 'Piattaforma', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: 'Licenza', v: 'MIT' },
         { k: 'Pubblicato', v: '21 dic 2026' },
-        { k: 'Commit sorgente', v: '9f7f6af' },
+        { k: 'Commit sorgente', v: 'e277870' },
       ],
       checksumLink: 'SHA256SUMS.txt su GitHub',
       sourceLink: 'Sfoglia il codice su GitHub',
@@ -254,7 +254,7 @@ export default {
       title: 'Verifica il download',
       text: 'Confronta l’hash SHA-256 dello zip scaricato con il valore qui sotto o con il file SHA256SUMS.txt della release. Esegui in PowerShell:',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: 'Prima di installare',
@@ -409,7 +409,7 @@ export default {
         bullets: [
           'Uscire cancella le regole kernel attive ma conserva {{rules.json}}, {{blocked_apps.json}} e {{settings.json}}, ripristinati al lancio successivo.',
           'Attivare «Avvia con Windows» crea l’attività di accesso con privilegi elevati {{NetPickerAutostart}}, che avvia NetPicker ridotto nella tray.',
-          'La lingua dell’interfaccia si cambia subito tra cinese semplificato, inglese e giapponese nelle impostazioni ed è salvata in {{settings.json}}.',
+          'La lingua dell’interfaccia si cambia subito tra cinese semplificato, inglese, giapponese, tedesco, francese, spagnolo, italiano e coreano nelle impostazioni ed è salvata in {{settings.json}}.',
         ],
       },
       {

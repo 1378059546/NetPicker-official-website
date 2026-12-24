@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: '厳格・互換モードとトレイ常駐',
-          desc: 'ルールごとに厳格モードと互換モードを切り替え可能。システムトレイへの最小化、ログオン時の自動起動、日本語・簡体字中国語・English の UI に対応します。',
+          desc: 'ルールごとに厳格モードと互換モードを切り替え可能。システムトレイへの最小化、ログオン時の自動起動、简体中文・English・日本語・Deutsch・Français・Español・Italiano・한국어 の UI に対応します。',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        'スクリーンショットは、利用可能な範囲で English、簡体字中国語、日本語の UI を表示しています。アプリの UI はこの 3 言語で提供されます。',
+        'スクリーンショットは、利用可能な範囲で English、簡体字中国語、日本語の UI を表示しています。アプリの UI は 简体中文、English、日本語、Deutsch、Français、Español、Italiano、한국어 の 8 言語に対応します。',
     },
     compare: {
       eyebrow: '比較',
@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: 'バージョン', v: 'v0.1.0-test' },
-        { k: 'ファイルサイズ', v: '181,618,847 バイト（173 MiB）' },
+        { k: 'ファイルサイズ', v: '181,726,909 バイト（173 MiB）' },
         { k: 'プラットフォーム', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: 'ライセンス', v: 'MIT' },
         { k: 'リリース日', v: '2026 年 12 月 21 日' },
-        { k: 'ソースコミット', v: '9f7f6af' },
+        { k: 'ソースコミット', v: 'e277870' },
       ],
       checksumLink: 'GitHub の SHA256SUMS.txt',
       sourceLink: 'GitHub でソースコードを見る',
@@ -254,7 +254,7 @@ export default {
       title: 'ダウンロードを検証',
       text: 'ダウンロードした zip の SHA-256 ハッシュを、下の値またはリリースの SHA256SUMS.txt と比較してください。PowerShell で次を実行します：',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: 'インストール前に',
@@ -409,7 +409,7 @@ export default {
         bullets: [
           '終了すると有効なカーネルルールはクリアされますが、{{rules.json}}、{{blocked_apps.json}}、{{settings.json}} は保持され、次回起動時に復元されます。',
           '「Windows と同時に起動」を有効にすると、管理者権限のログオンタスク {{NetPickerAutostart}} が作成され、NetPicker をトレイに最小化した状態で起動します。',
-          'UI 言語は設定で簡体字中国語、English、日本語を即座に切り替えられ、{{settings.json}} に保存されます。',
+          'UI 言語は設定で 简体中文、English、日本語、Deutsch、Français、Español、Italiano、한국어 を即座に切り替えられ、{{settings.json}} に保存されます。',
         ],
       },
       {

@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: 'Streng, kompatibel und tray-tauglich',
-          desc: 'Modus pro Regel zwischen streng und kompatibel wechseln, ins System-Tray schließen, mit Windows starten – Oberfläche auf Englisch, vereinfachtem Chinesisch oder Japanisch.',
+          desc: 'Modus pro Regel zwischen streng und kompatibel wechseln, ins System-Tray schließen, mit Windows starten – Oberfläche auf vereinfachtem Chinesisch, Englisch, Japanisch, Deutsch, Französisch, Spanisch, Italienisch oder Koreanisch.',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        'Die Screenshots zeigen die Oberfläche auf Englisch, vereinfachtem Chinesisch oder Japanisch, sofern verfügbar. Die App gibt es in diesen drei Sprachen.',
+        'Die Screenshots zeigen die Oberfläche auf Englisch, vereinfachtem Chinesisch oder Japanisch, sofern verfügbar. Die App-Oberfläche unterstützt acht Sprachen: vereinfachtes Chinesisch, Englisch, Japanisch, Deutsch, Französisch, Spanisch, Italienisch und Koreanisch.',
     },
     compare: {
       eyebrow: 'Vergleich',
@@ -239,11 +239,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: 'Version', v: 'v0.1.0-test' },
-        { k: 'Dateigröße', v: '181.618.847 Bytes (173 MiB)' },
+        { k: 'Dateigröße', v: '181.726.909 Bytes (173 MiB)' },
         { k: 'Plattform', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: 'Lizenz', v: 'MIT' },
         { k: 'Veröffentlicht', v: '21. Dez. 2026' },
-        { k: 'Quell-Commit', v: '9f7f6af' },
+        { k: 'Quell-Commit', v: 'e277870' },
       ],
       checksumLink: 'SHA256SUMS.txt auf GitHub',
       sourceLink: 'Quellcode auf GitHub ansehen',
@@ -254,7 +254,7 @@ export default {
       title: 'Download überprüfen',
       text: 'Vergleichen Sie den SHA-256-Hash der heruntergeladenen ZIP mit dem untenstehenden Wert oder mit der SHA256SUMS.txt des Releases. In PowerShell ausführen:',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: 'Vor der Installation',
@@ -409,7 +409,7 @@ export default {
         bullets: [
           'Beenden löscht aktive Kernel-Regeln, behält aber {{rules.json}}, {{blocked_apps.json}} und {{settings.json}}, sodass der nächste Start sie wiederherstellt.',
           '„Mit Windows starten“ legt die erhöhte Anmeldeaufgabe {{NetPickerAutostart}} an, die NetPicker minimiert im Tray startet.',
-          'Die Oberflächensprache lässt sich in den Einstellungen sofort zwischen vereinfachtem Chinesisch, Englisch und Japanisch wechseln und wird in {{settings.json}} gespeichert.',
+          'Die Oberflächensprache lässt sich in den Einstellungen sofort zwischen vereinfachtem Chinesisch, Englisch, Japanisch, Deutsch, Französisch, Spanisch, Italienisch und Koreanisch wechseln und wird in {{settings.json}} gespeichert.',
         ],
       },
       {

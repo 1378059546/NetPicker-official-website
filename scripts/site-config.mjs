@@ -32,7 +32,7 @@ export const RELEASE_DATE = '2026-12-21';
 export const RELEASE_URL = `${REPO_URL}/releases/tag/${RELEASE_TAG}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const ZIP_NAME = 'NetPicker-friend-test.zip';
-export const ZIP_SIZE_BYTES = 181618847;
+export const ZIP_SIZE_BYTES = 181726909;
 export const ZIP_SIZE_LABEL = '173 MiB';
 export const DOWNLOAD_URL = `${REPO_URL}/releases/download/${RELEASE_TAG}/${ZIP_NAME}`;
 export const SUMS_URL = `${REPO_URL}/releases/download/${RELEASE_TAG}/SHA256SUMS.txt`;
@@ -40,7 +40,7 @@ export const ISSUES_URL = `${REPO_URL}/issues`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 export const README_URL = `${REPO_URL}#readme`;
 export const COMPAT_URL = `${REPO_URL}/blob/main/docs/wfp-compat-matrix.md`;
-export const SHA256 = '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00';
+export const SHA256 = '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82';
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 export function relPath(langCode, pageKey) {
@@ -65,7 +65,7 @@ export function absAssetUrl(pathname) {
   return `${SITE_URL}/assets/${pathname}`;
 }
 
-/** Screenshots exist in Simplified Chinese, English and Japanese; other locales reuse English UI captures. */
+/** App screenshots exist in Simplified Chinese, English and Japanese; other locales reuse English captures. The app UI itself supports all 8 languages. */
 export function shotLang(langCode) {
   return ['zh', 'ja'].includes(langCode) ? langCode : 'en';
 }

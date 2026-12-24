@@ -126,7 +126,7 @@ export default {
         {
           icon: 'sliders',
           title: '严格/兼容模式，托盘常驻',
-          desc: '每条规则可切换严格或兼容模式，支持关闭到系统托盘、开机自启，界面提供简体中文、English 和日本語。',
+          desc: '每条规则可切换严格或兼容模式，支持关闭到系统托盘、开机自启，界面提供简体中文、English、日本語、Deutsch、Français、Español、Italiano 和 한국어。',
         },
       ],
     },
@@ -174,7 +174,7 @@ export default {
         },
       ],
       languageNote:
-        '截图展示英文、简体中文或日文界面（视可用版本而定）。应用界面目前提供这三种语言。',
+        '截图展示英文、简体中文或日文界面（视可用版本而定）；应用界面支持简体中文、English、日本語、Deutsch、Français、Español、Italiano 和 한국어 共 8 种语言。',
     },
     compare: {
       eyebrow: '对比',
@@ -238,11 +238,11 @@ export default {
       hashLabel: 'SHA-256',
       details: [
         { k: '版本', v: 'v0.1.0-test' },
-        { k: '文件大小', v: '181,618,847 字节（173 MiB）' },
+        { k: '文件大小', v: '181,726,909 字节（173 MiB）' },
         { k: '平台', v: 'Windows 10 22H2 / Windows 11 x64' },
         { k: '许可证', v: 'MIT' },
         { k: '发布日期', v: '2026 年 12 月 21 日' },
-        { k: '源码提交', v: '9f7f6af' },
+        { k: '源码提交', v: 'e277870' },
       ],
       checksumLink: 'GitHub 上的 SHA256SUMS.txt',
       sourceLink: '在 GitHub 浏览源代码',
@@ -253,7 +253,7 @@ export default {
       title: '校验下载文件',
       text: '将下载的 zip 的 SHA-256 哈希与下方数值或发行页的 SHA256SUMS.txt 进行比对。可在 PowerShell 中运行：',
       ps: 'Get-FileHash .\\NetPicker-friend-test.zip -Algorithm SHA256',
-      sha: '5EA77FF1682782E09FCE8EEC0ECA420AF38C848B85A52E344D800D1127D77A00',
+      sha: '4D15E8FEEF41DD3C26A65887AE14A0500F55DE455714C61574D803519F59DF82',
     },
     before: {
       title: '安装之前',
@@ -408,7 +408,7 @@ export default {
         bullets: [
           '退出会清除活动内核规则，但保留 {{rules.json}}、{{blocked_apps.json}} 和 {{settings.json}}，下次启动时自动恢复。',
           '启用“随 Windows 启动”会创建提权登录任务 {{NetPickerAutostart}}，以最小化到托盘的方式启动 NetPicker。',
-          '界面语言可在设置中即时切换简体中文、English 或日本語，并保存到 {{settings.json}}。',
+          '界面语言可在设置中即时切换简体中文、English、日本語、Deutsch、Français、Español、Italiano 和 한국어，并保存到 {{settings.json}}。',
         ],
       },
       {
